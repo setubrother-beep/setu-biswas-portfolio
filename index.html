@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Setu Biswas — Audio Maker, Visual Maker. Portfolio and showreel.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://setubrother-beep.github.io/setu-biswas-portfolio/">
@@ -17,66 +17,98 @@
 <meta name="twitter:description" content="Showreel of Setu Biswas — GBTV branding, NRB World Summit 2026, Arthakantha, Asian TV and Desh TV films.">
 <meta name="twitter:image" content="https://setubrother-beep.github.io/setu-biswas-portfolio/og-image.jpg">
 <title>Setu Biswas — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --gold:#e8b923; --gold2:#d4af37; --gold-deep:#b8860b;
-    --text:#ffffff; --muted:#b8b8c4; --border:#2e2e38; --card:#16161d;
-    --metal:linear-gradient(135deg,#f5f5f7,#c0c0cc 30%,#8a8a98 55%,#e8e8ee 80%);
-    --goldmetal:linear-gradient(135deg,#f9e08a,#e8b923 40%,#d4af37 65%,#b8860b);
+    --bg:#FBF9F4; --surface:#FFFFFF; --ink:#17130C; --muted:#6F6759; --faint:#9A917F;
+    --gold:#B8860B; --gold2:#D4AF37; --gold-soft:#F6ECD2; --line:#E9E1CF; --line-soft:#F0EADD;
+    --shadow:0 10px 30px rgba(23,19,12,.08); --shadow-lg:0 24px 60px rgba(23,19,12,.12);
+    --serif:"Playfair Display",Georgia,serif; --sans:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0a0a0d 0%,#121218 50%,#0a0a0d 100%);color:var(--text);line-height:1.6}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:var(--gold)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  header{position:sticky;top:0;z-index:10;background:rgba(10,10,13,.96);border-bottom:2px solid transparent;border-image:var(--goldmetal) 1}
-  .head{display:flex;align-items:center;gap:14px;padding:12px 0}
-  .logo{width:44px;height:44px;border-radius:50%;background:var(--goldmetal);display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0a0d;font-size:15px;flex:0 0 auto;box-shadow:0 2px 12px rgba(232,185,35,.45),inset 0 1px 0 rgba(255,255,255,.6)}
-  .head h1{font-size:19px;margin:0;line-height:1.2}
-  .head small{display:block;color:var(--muted);font-size:12px;font-weight:400}
-  nav{margin-left:auto;display:flex;gap:6px;align-items:center}
-  nav a{color:var(--text);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
-  nav a:hover{background:#1e1e26}
-  .btn{display:inline-block;background:var(--goldmetal);color:#0a0a0d;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 20px;box-shadow:0 4px 18px rgba(232,185,35,.35),inset 0 1px 0 rgba(255,255,255,.6)}
-  .btn:hover{filter:brightness(1.08)}
-  .btn-li{background:#0a66c2;color:#fff;padding:8px 16px;font-size:14px}
-  .hero{padding:56px 0 44px;text-align:left;background:radial-gradient(ellipse at 30% 0%,rgba(232,185,35,.14),transparent 55%),radial-gradient(ellipse at 80% 100%,rgba(192,192,204,.12),transparent 50%)}
-  .hero h2{font-size:clamp(32px,6vw,52px);margin:0 0 10px;line-height:1.15;letter-spacing:-.5px}
-  .hero h2 span{background:var(--goldmetal);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 24px}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .btn-reel{font-size:18px;padding:16px 30px;box-shadow:0 8px 28px rgba(232,185,35,.4),inset 0 1px 0 rgba(255,255,255,.6)}
-  section{padding:36px 0}
-  section h2{font-size:26px;margin:0 0 6px;color:var(--gold)}
-  section h2::after{content:"";display:block;width:56px;height:3px;background:var(--goldmetal);margin-top:8px}
-  .sub{color:var(--muted);margin:0 0 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,.5)}
-  .card h3{margin:0 0 6px;font-size:17px}
-  .card p{margin:0;color:var(--muted);font-size:14px}
-  .work-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .work-list li{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+  img{max-width:100%}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  header{position:sticky;top:0;z-index:10;background:rgba(251,249,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;gap:16px;padding:16px 0}
+  .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#E9C766,#B8860B);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px;letter-spacing:.02em;flex:0 0 auto;box-shadow:0 6px 16px rgba(184,134,11,.3)}
+  .head h1{font-size:20px;margin:0;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+  .head small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+  nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+  nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:9px 13px;border-radius:999px}
+  nav a:hover{background:var(--gold-soft);color:var(--gold)}
+  .btn{display:inline-block;background:linear-gradient(135deg,#D4AF37,#B8860B);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 24px;box-shadow:0 8px 20px rgba(184,134,11,.28)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn-li{background:#0A66C2;color:#fff;padding:9px 18px;font-size:14px;box-shadow:none}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink);padding:11px 22px}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:76px 0 64px}
+  .eyebrow{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
+  .hero h2{font-family:var(--serif);font-size:clamp(44px,5.4vw,72px);margin:0 0 8px;line-height:1.06;letter-spacing:-.01em;font-weight:800}
+  .hero h2 span{font-style:italic;color:var(--gold);font-weight:700}
+  .hero p{color:var(--muted);font-size:18px;max-width:560px;margin:0 0 30px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn-reel{font-size:16px;padding:16px 32px}
+  .hero-photo{position:relative}
+  .hero-photo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--gold2);border-radius:22px;transform:translate(16px,16px);z-index:0}
+  .hero-photo img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top;border-radius:22px;box-shadow:var(--shadow-lg)}
+  section{padding:64px 0}
+  section h2{font-family:var(--serif);font-size:38px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+  section h2::after{content:"";display:block;width:64px;height:3px;background:linear-gradient(90deg,#D4AF37,#B8860B);margin-top:14px}
+  .sub{color:var(--muted);margin:0 0 28px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:exp}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold2)}
+  .card::before{counter-increment:exp;content:counter(exp,decimal-leading-zero);display:block;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:19px;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .work-list{list-style:none;margin:0;padding:0}
+  .work-list li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;box-shadow:var(--shadow);font-size:16px}
   .work-list b{color:var(--gold)}
-  .reel-group{margin-bottom:34px}
-  .reel-group h3{font-size:21px;margin:0 0 4px}
-  .reel-group .count{color:var(--muted);font-size:14px;margin:0 0 16px}
-  .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .reel-card{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.55)}
-  .reel-card video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+  .reel-group{margin-bottom:48px}
+  .reel-group h3{font-family:var(--serif);font-size:26px;margin:0 0 2px;font-weight:800}
+  .reel-group .count{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px}
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .reel-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+  .reel-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .reel-card video{width:100%;display:block;background:#111;aspect-ratio:16/9}
   .reel-card.vertical{max-width:340px;margin:0 auto;width:100%}
   .reel-card.vertical video{aspect-ratio:9/16}
-  .reel-body{padding:14px 16px 16px}
-  .reel-body .dur{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-  .reel-body h4{margin:6px 0;font-size:17px;line-height:1.35}
-  .reel-body p{margin:0 0 10px;color:var(--muted);font-size:14px}
-  .credit{border-top:1px solid var(--border);padding-top:10px;font-size:13px;color:var(--text)}
+  .reel-body{padding:18px 20px 20px}
+  .reel-body .dur{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .reel-body h4{margin:8px 0;font-size:17px;line-height:1.35;font-weight:700}
+  .reel-body p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .credit{border-top:1px solid var(--line-soft);padding-top:12px;font-size:13px;color:var(--ink);font-weight:600}
   .credit + .credit{border-top:none;padding-top:4px}
-  .exp{display:grid;gap:12px}
-  .exp div{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-  .exp b{color:var(--gold)}
-  footer{border-top:1px solid var(--border);padding:26px 0 34px;color:var(--muted);font-size:14px}
+  .exp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .exp div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow);font-size:16px}
+  .exp b{color:var(--gold);font-size:18px}
+  #contact{text-align:center}
+  #contact h2::after{margin-left:auto;margin-right:auto}
+  #contact p{max-width:520px;margin:0 auto 26px;color:var(--muted);font-size:17px}
+  footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px;background:#fff}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-  @media (max-width:640px){ nav a:not(.btn-li){display:none} .hero{padding:40px 0 30px} }
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:40px;padding:56px 0 48px}
+    .hero-photo{max-width:460px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .reels{grid-template-columns:repeat(2,1fr)}
+    .exp{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    nav a:not(.btn-li){display:none}
+    .hero{padding:44px 0 36px}
+    .hero h2{font-size:42px}
+    section{padding:44px 0}
+    section h2{font-size:30px}
+    .grid{grid-template-columns:1fr}
+    .reels{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -96,26 +128,30 @@
 
 <main class="wrap">
   <div class="hero">
-    <h2>Setu Biswas<br><span>Broadcasting &amp; Content, end to end.</span></h2>
-    <p>Audio maker and visual maker with 15+ years of experience — expressing the ideas in my head through sound, and building scenes my own way. Promos, branding, station idents and films, made for television.</p>
-    <div class="cta">
-      <a class="btn btn-reel" href="#showreel">&#9654; Watch the Showreel</a>
-      <a class="btn btn-li" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">in&nbsp;LinkedIn</a>
+    <div class="hero-text">
+      <p class="eyebrow">Portfolio &middot; Dhaka, Bangladesh</p>
+      <h2>Setu Biswas<br><span>Sound &amp; Scenes — My Way.</span></h2>
+      <p>Audio maker and visual maker with 15+ years of experience — expressing the ideas in my head through sound, and building scenes my own way. Promos, branding, station idents and films, made for television.</p>
+      <div class="cta">
+        <a class="btn btn-reel" href="#showreel">&#9654; Watch the Showreel</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
+    <div class="hero-photo"><img src="portrait.jpg" alt="Setu Biswas — Audio Maker, Visual Maker"></div>
   </div>
 
   <section id="about">
     <h2>About</h2>
-    <p class="sub">Marketing, Communications, Broadcasting and Content Professional — Asian Television.</p>
-    <p>Setu Biswas is a television and media producer with 15+ years of experience in marketing, communications, broadcasting and content. He handles end-to-end production himself — music, planning, animation, video editing and graphics — from concept to the finished film.</p>
+    <p class="sub">Audio Maker · Visual Maker — Asian Television.</p>
+    <p>Setu Biswas is an audio maker and visual maker with 15+ years of experience — expressing the ideas in his head through sound, and building scenes his own way. He handles end-to-end production himself — music, planning, animation, video editing and graphics — from concept to the finished film.</p>
   </section>
 
   <section id="expertise">
     <h2>Expertise</h2>
     <p class="sub">Six areas, one pair of hands.</p>
     <div class="grid">
-      <div class="card"><h3>Marketing</h3><p>Campaigns, promos and audience-facing communication for television and events.</p></div>
-      <div class="card"><h3>Communications</h3><p>Clear, confident messaging across broadcast, social and print.</p></div>
+      <div class="card"><h3>Audio Making</h3><p>Sound, music and voice — the ideas in his head, expressed through sound.</p></div>
+      <div class="card"><h3>Visual Making</h3><p>Scenes built his own way — promos, branding, station idents and films.</p></div>
       <div class="card"><h3>Broadcasting</h3><p>Station idents, fillers and promos made for the television screen.</p></div>
       <div class="card"><h3>Content</h3><p>Segments, documentaries and short films with strong storytelling.</p></div>
       <div class="card"><h3>Video Production</h3><p>Shooting, editing, motion graphics and finishing to broadcast standard.</p></div>
@@ -278,7 +314,7 @@
   <section id="experience">
     <h2>Experience &amp; Education</h2>
     <div class="exp">
-      <div><b>Asian Television</b><br>Marketing, Communications, Broadcasting and Content Professional — 15+ years.</div>
+      <div><b>Asian Television</b><br>Audio Maker · Visual Maker — 15+ years.</div>
       <div><b>International Standard University (ISU)</b><br>Education.</div>
     </div>
   </section>
