@@ -8,47 +8,49 @@
 <title>Setu Biswas — Portfolio</title>
 <style>
   :root{
-    --navy:#0a1430; --navy2:#0d1b3e; --navy3:#12224e; --gold:#d4af37; --gold2:#c9a227;
-    --text:#f2f4f8; --muted:#aab3c8; --border:#22315e; --card:#101d42;
+    --gold:#e8b923; --gold2:#d4af37; --gold-deep:#b8860b;
+    --text:#ffffff; --muted:#b8b8c4; --border:#2e2e38; --card:#16161d;
+    --metal:linear-gradient(135deg,#f5f5f7,#c0c0cc 30%,#8a8a98 55%,#e8e8ee 80%);
+    --goldmetal:linear-gradient(135deg,#f9e08a,#e8b923 40%,#d4af37 65%,#b8860b);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--navy);color:var(--text);line-height:1.6}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0a0a0d 0%,#121218 50%,#0a0a0d 100%);color:var(--text);line-height:1.6}
   a{color:var(--gold)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.96);border-bottom:1px solid var(--border)}
+  header{position:sticky;top:0;z-index:10;background:rgba(10,10,13,.96);border-bottom:2px solid transparent;border-image:var(--goldmetal) 1}
   .head{display:flex;align-items:center;gap:14px;padding:12px 0}
-  .logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:15px;flex:0 0 auto}
+  .logo{width:44px;height:44px;border-radius:50%;background:var(--goldmetal);display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0a0d;font-size:15px;flex:0 0 auto;box-shadow:0 2px 12px rgba(232,185,35,.45),inset 0 1px 0 rgba(255,255,255,.6)}
   .head h1{font-size:19px;margin:0;line-height:1.2}
   .head small{display:block;color:var(--muted);font-size:12px;font-weight:400}
   nav{margin-left:auto;display:flex;gap:6px;align-items:center}
   nav a{color:var(--text);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
-  nav a:hover{background:var(--navy3)}
-  .btn{display:inline-block;background:var(--gold);color:#0a1430;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 20px}
-  .btn:hover{background:var(--gold2)}
+  nav a:hover{background:#1e1e26}
+  .btn{display:inline-block;background:var(--goldmetal);color:#0a0a0d;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 20px;box-shadow:0 4px 18px rgba(232,185,35,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn:hover{filter:brightness(1.08)}
   .btn-li{background:#0a66c2;color:#fff;padding:8px 16px;font-size:14px}
-  .hero{padding:56px 0 44px;text-align:left}
-  .hero h2{font-size:clamp(32px,6vw,52px);margin:0 0 10px;line-height:1.15}
-  .hero h2 span{color:var(--gold)}
+  .hero{padding:56px 0 44px;text-align:left;background:radial-gradient(ellipse at 30% 0%,rgba(232,185,35,.14),transparent 55%),radial-gradient(ellipse at 80% 100%,rgba(192,192,204,.12),transparent 50%)}
+  .hero h2{font-size:clamp(32px,6vw,52px);margin:0 0 10px;line-height:1.15;letter-spacing:-.5px}
+  .hero h2 span{background:var(--goldmetal);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 24px}
   .hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .btn-reel{font-size:18px;padding:16px 30px;box-shadow:0 6px 24px rgba(212,175,55,.35)}
+  .btn-reel{font-size:18px;padding:16px 30px;box-shadow:0 8px 28px rgba(232,185,35,.4),inset 0 1px 0 rgba(255,255,255,.6)}
   section{padding:36px 0}
   section h2{font-size:26px;margin:0 0 6px;color:var(--gold)}
-  section h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:8px}
+  section h2::after{content:"";display:block;width:56px;height:3px;background:var(--goldmetal);margin-top:8px}
   .sub{color:var(--muted);margin:0 0 20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .card{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 2px 14px rgba(0,0,0,.5)}
   .card h3{margin:0 0 6px;font-size:17px}
   .card p{margin:0;color:var(--muted);font-size:14px}
   .work-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .work-list li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+  .work-list li{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
   .work-list b{color:var(--gold)}
   .reel-group{margin-bottom:34px}
   .reel-group h3{font-size:21px;margin:0 0 4px}
   .reel-group .count{color:var(--muted);font-size:14px;margin:0 0 16px}
   .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .reel-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .reel-card{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.55)}
   .reel-card video{width:100%;display:block;background:#000;aspect-ratio:16/9}
   .reel-card.vertical{max-width:340px;margin:0 auto;width:100%}
   .reel-card.vertical video{aspect-ratio:9/16}
@@ -59,7 +61,7 @@
   .credit{border-top:1px solid var(--border);padding-top:10px;font-size:13px;color:var(--text)}
   .credit + .credit{border-top:none;padding-top:4px}
   .exp{display:grid;gap:12px}
-  .exp div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .exp div{background:linear-gradient(160deg,#1a1a22,#141419);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
   .exp b{color:var(--gold)}
   footer{border-top:1px solid var(--border);padding:26px 0 34px;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
