@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Setu Biswas — Marketing, Communications, Broadcasting and Content Professional. Portfolio and showreel.">
+<title>Setu Biswas — Portfolio</title>
+<style>
+  :root{
+    --navy:#0a1430; --navy2:#0d1b3e; --navy3:#12224e; --gold:#d4af37; --gold2:#c9a227;
+    --text:#f2f4f8; --muted:#aab3c8; --border:#22315e; --card:#101d42;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--navy);color:var(--text);line-height:1.6}
+  a{color:var(--gold)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.96);border-bottom:1px solid var(--border)}
+  .head{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:15px;flex:0 0 auto}
+  .head h1{font-size:19px;margin:0;line-height:1.2}
+  .head small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+  nav a{color:var(--text);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+  nav a:hover{background:var(--navy3)}
+  .btn{display:inline-block;background:var(--gold);color:#0a1430;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 20px}
+  .btn:hover{background:var(--gold2)}
+  .btn-li{background:#0a66c2;color:#fff;padding:8px 16px;font-size:14px}
+  .hero{padding:56px 0 44px;text-align:left}
+  .hero h2{font-size:clamp(32px,6vw,52px);margin:0 0 10px;line-height:1.15}
+  .hero h2 span{color:var(--gold)}
+  .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 24px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn-reel{font-size:18px;padding:16px 30px;box-shadow:0 6px 24px rgba(212,175,55,.35)}
+  section{padding:36px 0}
+  section h2{font-size:26px;margin:0 0 6px;color:var(--gold)}
+  section h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:8px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .work-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .work-list li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+  .work-list b{color:var(--gold)}
+  .reel-group{margin-bottom:34px}
+  .reel-group h3{font-size:21px;margin:0 0 4px}
+  .reel-group .count{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .reel-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .reel-card video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+  .reel-card.vertical{max-width:340px;margin:0 auto;width:100%}
+  .reel-card.vertical video{aspect-ratio:9/16}
+  .reel-body{padding:14px 16px 16px}
+  .reel-body .dur{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .reel-body h4{margin:6px 0;font-size:17px;line-height:1.35}
+  .reel-body p{margin:0 0 10px;color:var(--muted);font-size:14px}
+  .credit{border-top:1px solid var(--border);padding-top:10px;font-size:13px;color:var(--text)}
+  .credit + .credit{border-top:none;padding-top:4px}
+  .exp{display:grid;gap:12px}
+  .exp div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .exp b{color:var(--gold)}
+  footer{border-top:1px solid var(--border);padding:26px 0 34px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  @media (max-width:640px){ nav a:not(.btn-li){display:none} .hero{padding:40px 0 30px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="logo">SB</div>
+    <h1>Setu Biswas<small>Marketing &middot; Broadcasting &middot; Content</small></h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#showreel">Showreel</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-li" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">in&nbsp;LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h2>Setu Biswas<br><span>Broadcasting &amp; Content, end to end.</span></h2>
+    <p>Marketing, Communications, Broadcasting and Content Professional with 15+ years of experience — promos, branding, station idents and films, made for television.</p>
+    <div class="cta">
+      <a class="btn btn-reel" href="#showreel">&#9654; Watch the Showreel</a>
+      <a class="btn btn-li" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">in&nbsp;LinkedIn</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="sub">Marketing, Communications, Broadcasting and Content Professional — Asian Television.</p>
+    <p>Setu Biswas is a television and media producer with 15+ years of experience in marketing, communications, broadcasting and content. He handles end-to-end production himself — music, planning, animation, video editing and graphics — from concept to the finished film.</p>
+  </section>
+
+  <section id="expertise">
+    <h2>Expertise</h2>
+    <p class="sub">Six areas, one pair of hands.</p>
+    <div class="grid">
+      <div class="card"><h3>Marketing</h3><p>Campaigns, promos and audience-facing communication for television and events.</p></div>
+      <div class="card"><h3>Communications</h3><p>Clear, confident messaging across broadcast, social and print.</p></div>
+      <div class="card"><h3>Broadcasting</h3><p>Station idents, fillers and promos made for the television screen.</p></div>
+      <div class="card"><h3>Content</h3><p>Segments, documentaries and short films with strong storytelling.</p></div>
+      <div class="card"><h3>Video Production</h3><p>Shooting, editing, motion graphics and finishing to broadcast standard.</p></div>
+      <div class="card"><h3>Branding</h3><p>Logos, station identities and visual systems that hold up on air.</p></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Selected Work</h2>
+    <p class="sub">A few highlights from recent years.</p>
+    <ul class="work-list">
+      <li><b>GBTV branding</b> — logo, station identity and logo animation for Global Business Television.</li>
+      <li><b>NRB World Summit 2026</b> — sponsor and partner promos, the World Bank partnership video and the opening film &ldquo;The Golden Thread&rdquo;.</li>
+      <li><b>Arthakantha videos</b> — speaker videos and frames for the 27th anniversary roundtable on ethics in banking.</li>
+      <li><b>&lsquo;৭১-এর এই দিনে</b> — the 1971 Liberation War &ldquo;on this day&rdquo; television segment: bumper and per-episode scene videos.</li>
+    </ul>
+  </section>
+
+  <section id="showreel">
+    <h2>Showreel</h2>
+    <p class="sub">Twenty-seven films — GBTV, NRB World Summit, Asian TV and Desh TV.</p>
+
+    <div class="reel-group">
+      <h3>GBTV</h3>
+      <p class="count">7 films</p>
+      <div class="reels">
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-globe-orbit-4k-silent.jpg" src="assets/gbtv-globe-orbit-4k-silent.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; Silent</div><h4>GBTV — Globe Orbit, 4K Silent</h4><p>Rotating globe with orbit ring, from the 4K master. Silent.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-logo-4k-360-globe.jpg" src="assets/gbtv-logo-4k-360-globe.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; 4K Master</div><h4>GBTV — Logo 4K 360&deg; Globe</h4><p>GBTV logo with a full 360&deg; rotating globe, from the 4K master.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-logo-4k.jpg" src="assets/gbtv-logo-4k.mp4"></video>
+          <div class="reel-body"><div class="dur">0:08 &middot; 4K Master</div><h4>GBTV — Logo 4K</h4><p>GBTV logo animation from the 4K master.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-gemini-1-4k.jpg" src="assets/gbtv-gemini-1-4k.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; 4K</div><h4>GBTV — Gemini 1, 4K</h4><p>GBTV logo animation, upscaled to 4K.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-gemini-2-4k.jpg" src="assets/gbtv-gemini-2-4k.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; 4K</div><h4>GBTV — Gemini 2, 4K</h4><p>GBTV logo animation, upscaled to 4K.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-g-logo-4k.jpg" src="assets/gbtv-g-logo-4k.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; 4K</div><h4>GBTV — G Logo, 4K</h4><p>GBTV G logo animation, upscaled to 4K.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/gbtv-g-logo-white-4k.jpg" src="assets/gbtv-g-logo-white-4k.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; 4K</div><h4>GBTV — G Logo White, 4K</h4><p>White version of the GBTV G logo animation, upscaled to 4K.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="reel-group">
+      <h3>NRB World Summit 2026</h3>
+      <p class="count">7 films</p>
+      <div class="reels">
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/nrb-world-bank-proposal-fixed.jpg" src="assets/nrb-world-bank-proposal-fixed.mp4"></video>
+          <div class="reel-body"><div class="dur">1:56 &middot; With audio</div><h4>NRB — World Bank Partnership Proposal (Fixed)</h4><p>NRB World Summit 2026 — World Bank Partnership Proposal, fixed version.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/nrb-world-bank-proposal-v5.jpg" src="assets/nrb-world-bank-proposal-v5.mp4"></video>
+          <div class="reel-body"><div class="dur">1:56 &middot; With audio</div><h4>NRB — World Bank Partnership Proposal v5</h4><p>NRB World Summit 2026 — World Bank Partnership Proposal, version 5.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/nrb-world-bank-proposal-v4.jpg" src="assets/nrb-world-bank-proposal-v4.mp4"></video>
+          <div class="reel-body"><div class="dur">1:58 &middot; With audio</div><h4>NRB — World Bank Partnership Proposal v4</h4><p>NRB World Summit 2026 — World Bank Partnership Proposal, version 4.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/nrb-adb-docufilm.jpg" src="assets/nrb-adb-docufilm.mp4"></video>
+          <div class="reel-body"><div class="dur">2:30 &middot; With audio</div><h4>NRB — ADB Docufilm</h4><p>NRB World Summit 2026 — ADB docufilm.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card vertical">
+          <video controls preload="none" poster="posters/nrb-adb-partnership-9x16-draft.jpg" src="assets/nrb-adb-partnership-9x16-draft.mp4"></video>
+          <div class="reel-body"><div class="dur">0:55 &middot; Vertical 9:16 &middot; With audio</div><h4>NRB — ADB Partnership 9:16 Draft</h4><p>NRB Summit ADB Partnership draft, vertical 9:16.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card vertical">
+          <video controls preload="none" poster="posters/nrb-far-from-home.jpg" src="assets/nrb-far-from-home.mp4"></video>
+          <div class="reel-body"><div class="dur">1:30 &middot; Vertical 9:16 &middot; With audio</div><h4>NRB — Far From Home. Never Apart.</h4><p>NRB diaspora promo — &ldquo;Far From Home. Never Apart.&rdquo; Vertical 9:16.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card vertical">
+          <video controls preload="none" poster="posters/nrb-golden-thread-9x16.jpg" src="assets/nrb-golden-thread-9x16.mp4"></video>
+          <div class="reel-body"><div class="dur">2:03 &middot; Vertical 9:16 &middot; With audio</div><h4>NRB — The Golden Thread (9:16)</h4><p>NRB World Summit 2026 — &ldquo;The Golden Thread&rdquo; opening film, vertical 9:16.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="reel-group">
+      <h3>Asian TV</h3>
+      <p class="count">12 films</p>
+      <div class="reels">
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-bijoy-dibosh-filler.jpg" src="assets/asian-tv-bijoy-dibosh-filler.mp4"></video>
+          <div class="reel-body"><div class="dur">0:40 &middot; Filler &middot; With audio</div><h4>Bijoy Dibosh Filler — Asian TV</h4><p>Victory Day (16 December) filler for Asian TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-shahid-buddhijibi-filler.jpg" src="assets/asian-tv-shahid-buddhijibi-filler.mp4"></video>
+          <div class="reel-body"><div class="dur">0:40 &middot; Filler &middot; With audio</div><h4>Shahid Buddhijibi Dibosh Filler — Asian TV</h4><p>Martyred Intellectuals Day (14 December) filler for Asian TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-tv-day-filler.jpg" src="assets/asian-tv-tv-day-filler.mp4"></video>
+          <div class="reel-body"><div class="dur">0:20 &middot; Filler &middot; With audio</div><h4>TV Day Filler — Asian TV</h4><p>World Television Day filler for Asian TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-armed-forces-day-filler.jpg" src="assets/asian-tv-armed-forces-day-filler.mp4"></video>
+          <div class="reel-body"><div class="dur">0:35 &middot; Filler &middot; With audio</div><h4>Armed Forces Day Filler — Asian TV</h4><p>Armed Forces Day (21 November) filler for Asian TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div><div class="credit">Music, concept &amp; male voice-over: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-ident-flute-music.jpg" src="assets/asian-tv-ident-flute-music.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; Ident &middot; With audio</div><h4>Asian TV Ident — Flute Music</h4><p>Asian TV ident with flute music.</p><div class="credit">Music inspired by Kaartik&rsquo;s flute rendition of a Rabindra Sangeet</div><div class="credit">Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-ident-hexagon.jpg" src="assets/asian-tv-ident-hexagon.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; Ident &middot; With audio</div><h4>Asian TV Ident — Hexagon</h4><p>Asian TV ident — red and black hexagon animation.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-ident-winter-mist.jpg" src="assets/asian-tv-ident-winter-mist.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; Ident &middot; With audio</div><h4>Asian TV Ident — Winter Mist</h4><p>Asian TV ident — misty winter field.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-ident-golden-tunnel.jpg" src="assets/asian-tv-ident-golden-tunnel.mp4"></video>
+          <div class="reel-body"><div class="dur">0:10 &middot; Ident &middot; With audio</div><h4>Asian TV Ident — Golden Tunnel</h4><p>Asian TV ident — golden tunnel with the Asian TV swirl.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-jatiyo-biplob-filler.jpg" src="assets/asian-tv-jatiyo-biplob-filler.mp4"></video>
+          <div class="reel-body"><div class="dur">0:43 &middot; Filler &middot; With audio</div><h4>Jatiyo Biplob o Songhoti Dibosh Filler — Asian TV</h4><p>National Revolution and Solidarity Day (7 November) filler for Asian TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-sports-promo.jpg" src="assets/asian-tv-sports-promo.mp4"></video>
+          <div class="reel-body"><div class="dur">0:34 &middot; Promo &middot; With audio</div><h4>Sports Promo — Asian TV</h4><p>Sports promo for Asian TV — football and cricket.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-legends-1900-begum-rokeya.jpg" src="assets/asian-tv-legends-1900-begum-rokeya.mp4"></video>
+          <div class="reel-body"><div class="dur">0:37 &middot; Filler &middot; With audio</div><h4>Legends of 1900 — Begum Rokeya — Asian TV</h4><p>Legends of 1900 — profile of Begum Rokeya, writer and pioneer of women&rsquo;s awakening.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/asian-tv-shundor-bangladesh-sundarbans.jpg" src="assets/asian-tv-shundor-bangladesh-sundarbans.mp4"></video>
+          <div class="reel-body"><div class="dur">0:52 &middot; Filler &middot; With audio</div><h4>Shundor Bangladesh — Sundarbans — Asian TV</h4><p>Beautiful Bangladesh — Sundarbans filler for Asian TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="reel-group">
+      <h3>Desh TV</h3>
+      <p class="count">1 film</p>
+      <div class="reels">
+        <article class="reel-card">
+          <video controls preload="none" poster="posters/desh-tv-desh-joyee-promo.jpg" src="assets/desh-tv-desh-joyee-promo.mp4"></video>
+          <div class="reel-body"><div class="dur">1:32 &middot; Promo &middot; With audio</div><h4>Desh Joyee — Upcoming Show Promo — Desh TV</h4><p>Upcoming show promo for Desh TV.</p><div class="credit">Music &bull; Concept &bull; Animation &bull; Edit &bull; Graphics: Setu Biswas</div><div class="credit">Concept, Director, Music &amp; Pay-off VO: Setu Biswas</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience &amp; Education</h2>
+    <div class="exp">
+      <div><b>Asian Television</b><br>Marketing, Communications, Broadcasting and Content Professional — 15+ years.</div>
+      <div><b>International Standard University (ISU)</b><br>Education.</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>For work, collaborations and commissions, reach out on LinkedIn.</p>
+    <a class="btn btn-li" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">in&nbsp;LinkedIn — Setu Biswas</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Setu Biswas — Portfolio</span>
+    <a href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+</body>
+</html>
