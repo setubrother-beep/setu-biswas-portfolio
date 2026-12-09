@@ -1,0 +1,22 @@
+name: Add Siratul Mustakim video to assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download video from release asset
+        run: |
+          curl -L -o assets/asian-tv-siratul-mustakim-docu-film.mp4 https://github.com/setubrother-beep/setu-biswas-portfolio/releases/download/video-asset-1/asian-tv-siratul-mustakim-docu-film.mp4
+          echo "fa144eb22eaaf1ff07220b64e602e89426876df77656b521d8f0d36a16cf8ddd  assets/asian-tv-siratul-mustakim-docu-film.mp4" | sha256sum -c -
+          ls -l assets/asian-tv-siratul-mustakim-docu-film.mp4
+      - name: Commit video to assets
+        run: |
+          git config user.name "setubrother-beep"
+          git config user.email "setubrother-beep@users.noreply.github.com"
+          git add assets/asian-tv-siratul-mustakim-docu-film.mp4
+          git commit -m "Add Siratul Mustakim docu film to Asian TV showreel"
+          git push
