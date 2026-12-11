@@ -99,10 +99,10 @@
   footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px;background:#fff}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 
-  nav a.apps-tab{display:flex;align-items:center;padding:6px 14px;border:1.5px solid var(--gold2);background:#fff;border-radius:999px}
-  nav a.apps-tab img{height:26px;width:auto;display:block}
+  nav a.apps-tab{display:flex;align-items:center;padding:6px 10px;background:transparent;border-radius:10px;flex:0 0 auto}
+  nav a.apps-tab img{height:28px;width:auto;max-width:none;display:block;flex:0 0 auto}
   .apps-logo{height:72px;width:auto;max-width:100%;display:block;margin:0 0 14px}
-  @media (max-width:640px){.apps-logo{height:52px} nav a.apps-tab img{height:22px}}
+  @media (max-width:640px){.apps-logo{height:52px}}
   .apps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .app-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
   .app-head{display:flex;gap:18px;align-items:center;margin-bottom:14px}
@@ -124,7 +124,16 @@
   }
   @media (max-width:640px){
     .wrap{padding:0 18px}
-    nav a:not(.btn-li):not(.apps-tab){display:none}
+    .head{flex-wrap:wrap;gap:10px 12px;padding:12px 0 10px}
+    .logo{width:42px;height:42px;border-radius:11px;font-size:15px}
+    .head h1{font-size:18px;white-space:nowrap}
+    .head small{font-size:10px;letter-spacing:.05em;white-space:nowrap}
+    .btn-li{margin-left:auto;padding:8px 14px;font-size:13px}
+    nav{order:3;flex:1 0 100%;margin:2px 0 0;gap:2px;overflow-x:auto;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav a{padding:7px 9px;font-size:13px;white-space:nowrap}
+    nav a.apps-tab{padding:4px 8px 4px 0}
+    nav a.apps-tab img{height:26px}
     .hero{padding:44px 0 36px}
     .hero h2{font-size:42px}
     section{padding:44px 0}
@@ -145,8 +154,8 @@
       <a href="#work">Work</a>
       <a href="#showreel">Showreel</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn-li" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">in&nbsp;LinkedIn</a>
     </nav>
+    <a class="btn btn-li" href="https://www.linkedin.com/in/setu-biswas" target="_blank" rel="noopener">in&nbsp;LinkedIn</a>
   </div>
 </header>
 
