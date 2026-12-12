@@ -21,13 +21,13 @@
 <title>Setu Biswas — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#FBF9F4; --surface:#FFFFFF; --ink:#17130C; --muted:#6F6759; --faint:#9A917F;
     --gold:#B8860B; --gold2:#D4AF37; --gold-soft:#F6ECD2; --line:#E9E1CF; --line-soft:#F0EADD;
     --shadow:0 10px 30px rgba(23,19,12,.08); --shadow-lg:0 24px 60px rgba(23,19,12,.12);
-    --serif:"Playfair Display",Georgia,serif; --sans:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --sans:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -60,20 +60,20 @@
   .hero-photo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--gold2);border-radius:22px;transform:translate(16px,16px);z-index:0}
   .hero-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow-lg)}
   section{padding:64px 0}
-  section h2{font-family:var(--serif);font-size:38px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+  section h2{font-family:var(--sans);font-size:clamp(28px,4vw,42px);margin:0 0 8px;font-weight:200;letter-spacing:.22em;text-transform:uppercase}
   section h2::after{content:"";display:block;width:64px;height:3px;background:linear-gradient(90deg,#D4AF37,#B8860B);margin-top:14px}
   .sub{color:var(--muted);margin:0 0 28px;font-size:16px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:exp}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
   .card:hover{transform:translateY(-4px);border-color:var(--gold2)}
-  .card::before{counter-increment:exp;content:counter(exp,decimal-leading-zero);display:block;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:14px}
-  .card h3{margin:0 0 8px;font-size:19px;font-weight:700}
+  .card::before{counter-increment:exp;content:counter(exp,decimal-leading-zero);display:block;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.3em;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
   .card p{margin:0;color:var(--muted);font-size:15px}
   .work-list{list-style:none;margin:0;padding:0}
   .work-list li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;box-shadow:var(--shadow);font-size:16px}
   .work-list b{color:var(--gold)}
   .reel-group{margin-bottom:48px}
-  .reel-group h3{font-family:var(--serif);font-size:26px;margin:0 0 2px;font-weight:800}
+  .reel-group h3{font-family:var(--sans);font-size:22px;margin:0 0 2px;font-weight:200;letter-spacing:.22em;text-transform:uppercase}
   .reel-group .count{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px}
   .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .reel-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
@@ -107,7 +107,7 @@
   .app-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
   .app-head{display:flex;gap:18px;align-items:center;margin-bottom:14px}
   .app-head img{width:76px;height:76px;border-radius:18px;box-shadow:var(--shadow)}
-  .app-head h3{margin:0;font-size:22px}
+  .app-head h3{margin:0;font-size:16px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
   .app-head small{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
   .app-card p{color:var(--muted);font-size:15px;margin:0 0 12px}
   .app-card ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:14px}
