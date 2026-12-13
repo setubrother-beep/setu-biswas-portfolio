@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Setu Biswas">
 <meta name="copyright" content="Setu">
 <meta name="description" content="Setu Biswas — Audio Maker, Visual Maker. Portfolio and showreel.">
@@ -24,9 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FBF9F4; --surface:#FFFFFF; --ink:#17130C; --muted:#6F6759; --faint:#9A917F;
-    --gold:#B8860B; --gold2:#D4AF37; --gold-soft:#F6ECD2; --line:#E9E1CF; --line-soft:#F0EADD;
-    --shadow:0 10px 30px rgba(23,19,12,.08); --shadow-lg:0 24px 60px rgba(23,19,12,.12);
+    --bg:#0a1322; --surface:#101d33; --surface-2:#16263f; --ink:#edf1f7; --ink-2:#c3cede; --muted:#93a2b9; --faint:#93a2b9; --navy:#0e2142; --navy-deep:#081426;
+    --gold:#d3ab4e; --gold2:#e2c06a; --gold-soft:#2a2413; --line:#22334f; --line-soft:#22334f;
+    --shadow:0 18px 40px -18px rgba(0,0,0,.6); --shadow-lg:0 24px 60px rgba(0,0,0,.65);
     --sans:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
@@ -35,18 +35,18 @@
   a{color:var(--gold)}
   img{max-width:100%}
   .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-  header{position:sticky;top:0;z-index:10;background:rgba(251,249,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:10;background:rgba(10,19,34,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .head{display:flex;align-items:center;gap:16px;padding:16px 0}
-  .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#E9C766,#B8860B);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px;letter-spacing:.02em;flex:0 0 auto;box-shadow:0 6px 16px rgba(184,134,11,.3)}
+  .logo{width:46px;height:46px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold2);font-size:16px;letter-spacing:.02em;flex:0 0 auto;box-shadow:inset 0 0 0 2px var(--gold)}
   .head h1{font-size:20px;margin:0;line-height:1.25;font-weight:800;letter-spacing:-.01em}
   .head small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
   nav{margin-left:auto;display:flex;gap:4px;align-items:center}
   nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:9px 13px;border-radius:999px}
-  nav a:hover{background:var(--gold-soft);color:var(--gold)}
-  .btn{display:inline-block;background:linear-gradient(135deg,#D4AF37,#B8860B);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 24px;box-shadow:0 8px 20px rgba(184,134,11,.28)}
+  nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .btn{display:inline-block;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 24px;box-shadow:0 8px 20px -8px rgba(163,124,34,.65)}
   .btn:hover{filter:brightness(1.06)}
   .btn-li{background:#0A66C2;color:#fff;padding:9px 18px;font-size:14px;box-shadow:none}
-  .btn-ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink);padding:11px 22px}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line);padding:11px 22px}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:76px 0 64px}
   .eyebrow{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
@@ -61,7 +61,7 @@
   .hero-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow-lg)}
   section{padding:64px 0}
   section h2{font-family:var(--sans);font-size:clamp(28px,4vw,42px);margin:0 0 8px;font-weight:200;letter-spacing:.22em;text-transform:uppercase}
-  section h2::after{content:"";display:block;width:64px;height:3px;background:linear-gradient(90deg,#D4AF37,#B8860B);margin-top:14px}
+  section h2::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin-top:14px}
   .sub{color:var(--muted);margin:0 0 28px;font-size:16px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:exp}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
@@ -97,7 +97,7 @@
   .contact-links .btn{font-size:15px;padding:12px 22px}
   .contact-links .btn-ghost{padding:10.5px 20px}
   .btn-wa{background:#25D366;box-shadow:none}
-  footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px;background:#fff}
+  footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px;background:var(--navy-deep)}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 
   nav a.apps-tab{display:flex;align-items:center;padding:6px 10px;background:transparent;border-radius:10px;flex:0 0 auto}
@@ -113,7 +113,7 @@
   .app-card ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:14px}
   .app-links{display:flex;flex-wrap:wrap;gap:8px}
   .app-links a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--gold2);color:var(--ink);border-radius:999px;padding:7px 13px;background:var(--gold-soft)}
-  .app-links a.live{background:linear-gradient(135deg,#D4AF37,#B8860B);color:#fff;border-color:transparent}
+  .app-links a.live{background:var(--gold);color:#fff;border-color:transparent}
   @media (max-width:760px){.apps-grid{grid-template-columns:1fr} nav a.apps-tab{display:flex}}
   @media (max-width:960px){
     .hero{grid-template-columns:1fr;gap:40px;padding:56px 0 48px}
@@ -150,7 +150,7 @@
     <div class="logo">SB</div>
     <h1>Setu Biswas<small>Audio Maker &middot; Visual Maker</small></h1>
     <nav>
-      <a class="apps-tab" href="#apps" aria-label="SetuBro PRO Apps"><img src="assets/setubro-pro-logo.png" alt="SetuBro PRO"></a>
+      <a class="apps-tab" href="#apps" aria-label="SetuBro PRO Apps"><img src="assets/setubro-pro-logo-white.png" alt="SetuBro PRO"></a>
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#showreel">Showreel</a>
@@ -175,7 +175,7 @@
 
 
   <section id="apps">
-    <h2><img class="apps-logo" src="assets/setubro-pro-logo.png" alt="SetuBro PRO"></h2>
+    <h2><img class="apps-logo" src="assets/setubro-pro-logo-white.png" alt="SetuBro PRO"></h2>
     <p class="sub">Final SetuBro apps — made by Setu Biswas, audio maker and visual maker. Use them in the browser, or download for Android, Mac and Windows.</p>
     <div class="apps-grid">
       <article class="app-card">
