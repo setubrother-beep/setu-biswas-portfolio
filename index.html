@@ -142,6 +142,53 @@
     .grid{grid-template-columns:1fr}
     .reels{grid-template-columns:1fr}
   }
+
+  /* portfolio design sections */
+  .sec-kicker{font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .sec-kicker::after{content:"";height:1px;width:56px;background:var(--gold)}
+  .hero-fig{margin:8px 0 0}
+  .hero-fig .frame{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--navy)}
+  .hero-fig img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;display:block}
+  .hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 2px 0;font-size:13.5px;color:var(--muted)}
+  .hero-fig figcaption b{color:var(--ink-2);font-weight:600}
+  .hero-fig .mono{font-weight:700;letter-spacing:.14em;color:var(--gold)}
+  .stats{margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+  .stat{padding:22px 18px 22px 0}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:18px}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .stat .num{font-weight:800;font-size:34px;line-height:1;color:var(--ink)}
+  .stat .num em{font-style:normal;color:var(--gold)}
+  .stat .lbl{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+  @media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)} .stat:nth-child(3){border-left:1px solid var(--line);padding-left:18px}}
+  .ticker{margin:56px calc(50% - 50vw) 0;background:var(--navy);color:var(--ink);overflow:hidden;padding:13px 0}
+  .ticker-track{display:flex;width:max-content;animation:tick 36s linear infinite;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .ticker-track span{padding:0 22px;white-space:nowrap}
+  .ticker-track i{font-style:normal;color:var(--gold2)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .chip{min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-family:var(--sans);font-weight:600;font-size:14.5px}
+  .chip:hover{border-color:var(--ink-2)}
+  .chip[aria-pressed="true"]{background:var(--navy);color:var(--ink);border-color:var(--gold)}
+  .work-grid{display:grid;gap:26px}
+  .work-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .work-card .thumb{aspect-ratio:3/2;overflow:hidden;background:var(--navy)}
+  .work-card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .work-card .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .work-card .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);background:var(--gold-soft);border-radius:6px;padding:5px 9px}
+  .work-card h3{font-size:23px;font-weight:800;margin:0;line-height:1.3}
+  .work-card p{color:var(--ink-2);font-size:16px;margin:0}
+  .work-card .foot{margin-top:auto;padding-top:8px;font-size:14px;color:var(--muted)}
+  .work-card .foot b{color:var(--ink-2)}
+  .work-card[hidden]{display:none}
+  @media (min-width:760px){.work-grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:1080px){
+    .work-card.featured{grid-column:1 / -1;flex-direction:row}
+    .work-card.featured .thumb{flex:1.15;aspect-ratio:auto;min-height:320px}
+    .work-card.featured .body{flex:1;padding:34px;justify-content:center}
+    .work-card.featured h3{font-size:30px}
+  }
 </style>
 </head>
 <body>
@@ -174,7 +221,55 @@
   </div>
 
 
+
+    <figure class="hero-fig">
+      <div class="frame">
+        <img src="assets/gbtv.webp" alt="Gold globe with orbit ring and broadcast signals on a navy background — illustration for GBTV broadcast branding work" width="1920" height="1280">
+      </div>
+      <figcaption>
+        <span><b>Broadcast branding</b> — channel identity, globe marks &amp; logo animation</span>
+        <span class="mono">GBTV</span>
+      </figcaption>
+    </figure>
+
+    <div class="stats" aria-label="Career at a glance">
+      <div class="stat">
+        <div class="num">13<em>+</em></div>
+        <div class="lbl">Years as an audio maker &amp; visual maker</div>
+      </div>
+      <div class="stat">
+        <div class="num">6</div>
+        <div class="lbl">Expertise areas in one practice — audio, visual, broadcasting, content, video, branding</div>
+      </div>
+      <div class="stat">
+        <div class="num">28–29</div>
+        <div class="lbl">December 2026 — NRB World Summit at Sheraton Dhaka</div>
+      </div>
+      <div class="stat">
+        <div class="num">1971</div>
+        <div class="lbl">The year at the heart of the daily segment “’৭১-এর এই দিনে”</div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Broadcast Branding <i>◆</i></span>
+        <span>Logo Animation <i>◆</i></span>
+        <span>Event &amp; Summit Media <i>◆</i></span>
+        <span>Content Production <i>◆</i></span>
+        <span>Motion Graphics <i>◆</i></span>
+        <span>Sponsorship Media <i>◆</i></span>
+        <span>Broadcast Branding <i>◆</i></span>
+        <span>Logo Animation <i>◆</i></span>
+        <span>Event &amp; Summit Media <i>◆</i></span>
+        <span>Content Production <i>◆</i></span>
+        <span>Motion Graphics <i>◆</i></span>
+        <span>Sponsorship Media <i>◆</i></span>
+      </div>
+    </div>
+
   <section id="apps">
+    <div class="sec-kicker">Apps</div>
     <h2><img class="apps-logo" src="assets/setubro-pro-logo-white.png" alt="SetuBro PRO"></h2>
     <p class="sub">Final SetuBro apps — made by Setu Biswas, audio maker and visual maker. Use them in the browser, or download for Android, Mac and Windows.</p>
     <div class="apps-grid">
@@ -231,14 +326,66 @@
   </section>
 
   <section id="work">
+    <div class="sec-kicker">Selected work</div>
     <h2>Selected Work</h2>
-    <p class="sub">A few highlights from recent years.</p>
-    <ul class="work-list">
-      <li><b>NRB World Summit 2026</b> — sponsor and partner promos, the World Bank partnership video and the opening film &ldquo;The Golden Thread&rdquo;.</li>
-      <li><b>Arthakantha videos</b> — speaker videos and frames for the 27th anniversary roundtable on ethics in banking.</li>
-      <li><b>&lsquo;৭১-এর এই দিনে</b> — the 1971 Liberation War &ldquo;on this day&rdquo; television segment: bumper and per-episode scene videos.</li>
-      <li><b>GBTV branding</b> — logo, station identity and logo animation for Global Business Television.</li>
-    </ul>
+    <p class="sub">Broadcast branding, global summit media, event films and a daily piece of national history.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button class="chip" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+      <button class="chip" type="button" data-filter="events" aria-pressed="false">Events</button>
+      <button class="chip" type="button" data-filter="television" aria-pressed="false">Television</button>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <article class="work-card featured" data-cat="branding">
+        <div class="thumb">
+          <img src="assets/gbtv.webp" alt="Gold globe with orbit ring, satellites and broadcast waves on navy — GBTV branding illustration" width="1920" height="1280" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Branding</span><span class="tag">Logo animation</span><span class="tag">Station ID</span></div>
+          <h3>GBTV — Logo &amp; Broadcast Branding</h3>
+          <p>Identity and animation for GBTV (Global Business Television): a gold globe rebuilt from a real world map — Asia at the centre, turning a full, seamless 360° — paired with a Michroma-style wordmark, orbit rings and clean navy, gold and ivory lockups in horizontal and compact formats. Delivered as broadcast-ready animations and high-resolution stills, frame-checked so the loop returns exactly to its first frame.</p>
+          <div class="foot"><b>Scope:</b> logo design · globe animation · lockups · intro sting</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="events">
+        <div class="thumb">
+          <img src="assets/nrb.webp" alt="World map joined by a gold network of connected points above a summit stage — NRB World Summit illustration" width="1920" height="1280" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Events</span><span class="tag">Promos</span><span class="tag">Sponsorship</span></div>
+          <h3>NRB World Summit 2026</h3>
+          <p>Promo media for the NRB World Summit 2026 at Sheraton Dhaka (28–29 December 2026): sponsor and partner pitch videos, a World Bank partnership proposal film, member posters, a highlights reel and the opening film “The Golden Thread” — plus personalised vertical greeting videos for NRB members worldwide, under the banner “Think Bangladesh.”</p>
+          <div class="foot"><b>Scope:</b> pitch films · promos · posters · greeting videos</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="events television">
+        <div class="thumb">
+          <img src="assets/arthakantha.webp" alt="Roundtable discussion with microphones and television cameras in a conference room — Arthakantha event illustration" width="1920" height="1280" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Events</span><span class="tag">Video</span><span class="tag">Vertical</span></div>
+          <h3>Arthakantha — Anniversary Roundtable</h3>
+          <p>Event videos for Arthakantha’s 27th anniversary roundtable, “Ethics in Banking,” at Hotel Amari Dhaka: vertical speaker films with full, uncut speeches, duotone B-roll cutaways, collage sequences and broadcast lower-thirds — cut tight, framed carefully and finished with event branding throughout.</p>
+          <div class="foot"><b>Scope:</b> speaker films · collage cuts · frames &amp; cards</div>
+        </div>
+      </article>
+
+      <article class="work-card" data-cat="television">
+        <div class="thumb">
+          <img src="assets/liberation.webp" alt="Red sun rising over a green river landscape inside a film frame — illustration for the 1971 Liberation War segment" width="1920" height="1280" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Television</span><span class="tag">History</span><span class="tag">Daily segment</span></div>
+          <h3>“’৭১-এর এই দিনে” — On This Day in 1971</h3>
+          <p>A daily television segment marking the Liberation War of 1971: for each date, what happened on that day — produced as a voiced bumper and a per-episode scene video. History programming made with respect for the subject and the discipline of a daily broadcast deadline.</p>
+          <div class="foot"><b>Scope:</b> segment bumper · per-episode scene videos</div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section id="showreel">
@@ -428,5 +575,22 @@
     <span>&copy; 2026 Setu — Setu Biswas Portfolio</span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip[data-filter]');
+  var cards=document.querySelectorAll('#workGrid .work-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false')});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.hidden = !(f==='all' || (card.getAttribute('data-cat')||'').split(' ').indexOf(f)>-1);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
