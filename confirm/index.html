@@ -79,10 +79,6 @@
           </div>
         </div>
 
-        <div class="nolink" id="nolink">
-          Please open the <b>personal confirmation link</b> sent to you — your name is already ready there, and you only need to tap Confirm.
-        </div>
-
         <div class="err" id="err"></div>
         <div class="trust">Hosted by <b>NRB World</b> · Founder <b>Enamul Haque Enam</b></div>
       </div>
@@ -122,10 +118,9 @@
     g.textContent = "Assalamu Alaikum, " + guestName;
     g.style.display = "block";
   }
-  if (!guestName || !guestPhone) {
-    document.getElementById("actions").style.display = "none";
-    document.getElementById("nolink").style.display = "block";
-  }
+  // Generic link: same Confirm button, no fields
+  if (!guestName) guestName = "Guest (generic link)";
+  if (!guestPhone) guestPhone = "-";
 
   function submitAnswer(answer){
     var err = document.getElementById("err");
