@@ -1,0 +1,36 @@
+name: SEO update
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply MultiTrack SEO, robots and sitemap
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          p = Path('multitrack/index.html')
+          s = p.read_text(encoding='utf-8')
+          old_title = '<title>SetuBro PRO MultiTrack — 32 Tracks. 9 Vintage Plugins.</title>'
+          new_title = '<title>SetuBro PRO MultiTrack 8 — 32 Tracks, 9 Vintage Plugins</title> <meta name="keywords" content="SetuBro PRO MultiTrack 8, MultiTrack 8, 32 track recorder, multitrack recording app, Android DAW, phone recording studio, audio interface recording, vintage plugins, SB Console Pre C8, SB Channel EQ 8E, SB De-Esser S8, SB FET Comp F8, SB Opto Comp 2T, SB Tape 8, SB Echo-8, SB Bus Comp B8, SB Peak Limiter L8"> <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"> <link rel="canonical" href="https://setubro.com/multitrack/"> <meta name="author" content="Setu Biswas"> <meta property="og:type" content="website"> <meta property="og:site_name" content="SetuBro"> <meta property="og:locale" content="en_GB"> <meta property="og:url" content="https://setubro.com/multitrack/"> <meta property="og:title" content="SetuBro PRO MultiTrack 8 — 32 Tracks, 9 Vintage Plugins"> <meta property="og:description" content="Add a track. Add a plugin. Record. 32 tracks and 9 vintage SB plugins: Console Pre C8, Channel EQ 8E, De-Esser S8, FET Comp F8, Opto Comp 2T, Tape 8, Echo-8, Bus Comp B8 and Peak Limiter L8."> <meta property="og:image" content="https://setubro.com/assets/app-icons/multitrack-8.png"> <meta property="og:image:width" content="512"> <meta property="og:image:height" content="512"> <meta property="og:image:alt" content="SetuBro PRO MultiTrack 8 app icon"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:url" content="https://setubro.com/multitrack/"> <meta name="twitter:title" content="SetuBro PRO MultiTrack 8 — 32 Tracks, 9 Vintage Plugins"> <meta name="twitter:description" content="Record and mix 32 tracks with 9 vintage SB plugins on phone, Mac or PC. Add a track, add a plugin, record. Free for 14 days."> <meta name="twitter:image" content="https://setubro.com/assets/app-icons/multitrack-8.png"> <meta name="twitter:image:alt" content="SetuBro PRO MultiTrack 8 app icon">'
+          assert old_title in s, 'old title not found'
+          s = s.replace(old_title, new_title, 1)
+          old_desc = 'SetuBro PRO MultiTrack. Add track. Add plugin. Record. 32 tracks at a time, 9 vintage plugins, audio interface connects to your phone. Free 14 days, then Google Play $4.99.'
+          new_desc = 'SetuBro PRO MultiTrack 8 — record and mix 32 tracks with 9 vintage SB plugins on phone, Mac or PC. Add a track, add a plugin, record. Free for 14 days.'
+          assert old_desc in s, 'old description not found'
+          s = s.replace(old_desc, new_desc, 1)
+          p.write_text(s, encoding='utf-8')
+          Path('robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: https://setubro.com/sitemap.xml\n', encoding='utf-8')
+          sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://setubro.com/</loc>\n    <lastmod>2026-12-16</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n  <url>\n    <loc>https://setubro.com/multitrack/</loc>\n    <lastmod>2026-12-16</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n</urlset>\n'
+          Path('sitemap.xml').write_text(sitemap, encoding='utf-8')
+          print('SEO files updated')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add multitrack/index.html robots.txt sitemap.xml
+          git diff --cached --quiet || git commit -m 'Improve MultiTrack SEO and add robots.txt and sitemap.xml'
+          git push
