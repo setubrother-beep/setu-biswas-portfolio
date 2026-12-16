@@ -10,29 +10,29 @@
   body { font-family:"Helvetica Neue", Arial, "Noto Sans", sans-serif; background:#eef1f6; color:#16233c; min-height:100svh; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:480px; margin:0 auto; min-height:100svh; display:flex; flex-direction:column; }
   /* solid deep navy header, hard edge to the white below — no fade */
-  header { position:relative; overflow:hidden; color:#fff; padding:26px 26px 30px;
+  header { position:relative; overflow:hidden; color:#fff; padding:28px 28px 28px;
     background:radial-gradient(90% 120% at 85% 0%, rgba(70,110,180,.55) 0%, rgba(70,110,180,0) 55%),
     radial-gradient(70% 90% at 0% 100%, rgba(40,70,130,.45) 0%, rgba(40,70,130,0) 60%),
     linear-gradient(160deg,#12264d 0%,#0a1834 55%,#060f24 100%); }
   .brand { display:block; }
-  .brand img { display:block; width:min(320px,86%); height:auto; }
+  .brand img { display:block; width:min(348px,94%); height:auto; }
   .spark { position:absolute; color:#fff; filter:drop-shadow(0 0 8px rgba(255,255,255,.8)); }
-  .spark.a { top:14px; right:20px; } .spark.b { bottom:16px; right:44px; opacity:.85; }
-  h1 { margin-top:24px; font-size:32px; font-weight:300; letter-spacing:.17em; line-height:1.35; text-transform:uppercase; }
+  .spark.a { top:18px; right:18px; } .spark.b { bottom:22px; right:48px; opacity:.9; }
+  h1 { margin-top:22px; font-size:36px; font-weight:300; letter-spacing:.16em; line-height:1.42; text-transform:uppercase; }
   h1 .thin2 { color:#c7d4ec; }
-  .sub { margin-top:12px; font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:#aebfe0; line-height:1.6; }
-  .intro { margin-top:16px; font-size:16.5px; line-height:1.6; color:#d7e1f3; max-width:400px; }
-  main { padding:16px 14px 10px; flex:1; }
-  .card { background:#fff; border-radius:26px; padding:26px 24px 28px; box-shadow:0 10px 34px rgba(18,38,77,.10); }
-  .card-head h2 { font-size:19px; font-weight:800; letter-spacing:.28em; color:#101f3c; text-transform:uppercase; }
-  .greeting { display:none; margin-top:18px; font-size:20px; line-height:1.4; color:#101f3c; font-weight:700; }
-  .seat { margin-top:10px; font-size:17px; line-height:1.55; color:#24365a; font-weight:600; }
-  .chips { margin-top:18px; display:flex; flex-wrap:wrap; gap:9px; }
-  .chip { border:1.5px solid #c4cfe4; border-radius:999px; padding:9px 16px; font-size:14.5px; color:#44577c; background:#fbfcfe; }
+  .sub { margin-top:16px; font-size:14px; letter-spacing:.21em; text-transform:uppercase; color:#aebfe0; line-height:1.6; }
+  .intro { margin-top:16px; font-size:17px; line-height:1.55; color:#d7e1f3; max-width:400px; }
+  main { padding:14px 16px 10px; flex:1; }
+  .card { background:#fff; border-radius:30px; padding:24px 26px 28px; box-shadow:0 10px 34px rgba(18,38,77,.10); }
+  .card-head { display:flex; align-items:center; gap:16px; } .num { width:52px; height:52px; flex:0 0 52px; border-radius:50%; background:linear-gradient(180deg,#1b3565,#0d1f42); color:#fff; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:700; box-shadow:0 0 0 4px #fff, 0 0 0 6px #c4cfe4; } .card-head h2 { font-size:21px; font-weight:800; letter-spacing:.3em; color:#101f3c; text-transform:uppercase; }
+  .greeting { display:none; margin-top:16px; font-size:15.5px; line-height:1.4; color:#101f3c; font-weight:700; }
+  .seat { margin-top:6px; font-size:20.5px; line-height:1.45; color:#16233c; font-weight:750; } .confirmline { margin-top:8px; font-size:16px; line-height:1.5; color:#5d6f92; }
+  .chips { margin-top:16px; display:flex; flex-wrap:wrap; gap:9px; }
+  .chip { border:1.5px solid #c4cfe4; border-radius:999px; padding:10px 17px; font-size:15px; color:#44577c; background:#fbfcfe; }
   .chip b { color:#101f3c; }
-  .btn { display:block; margin-top:24px; width:100%; border:0; cursor:pointer; background:linear-gradient(180deg,#1b3565,#0d1f42); color:#fff; font-size:19px; font-weight:700; letter-spacing:.03em; padding:19px 16px; border-radius:16px; box-shadow:0 12px 26px rgba(13,31,66,.30), inset 0 1px 0 rgba(255,255,255,.25); font-family:inherit; }
+  .btn { display:block; margin-top:18px; width:100%; border:0; cursor:pointer; background:linear-gradient(180deg,#1b3565,#0d1f42); color:#fff; font-size:20px; font-weight:700; letter-spacing:.03em; padding:22px 16px; border-radius:18px; box-shadow:0 12px 26px rgba(13,31,66,.30), inset 0 1px 0 rgba(255,255,255,.25); font-family:inherit; }
   .btn:active { transform:translateY(1px); } .btn[disabled] { opacity:.6; }
-  .small { margin-top:20px; text-align:center; font-size:15px; line-height:2; color:#7b8aa8; }
+  .small { margin-top:22px; text-align:center; font-size:15.5px; line-height:1.9; color:#7b8aa8; }
   .small button { background:none; border:0; padding:2px 4px; font-family:inherit; font-size:15.5px; font-weight:700; color:#24365a; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .small button[disabled] { opacity:.5; }
   .err { display:none; margin-top:16px; background:#fdecea; border:1px solid #f3c2bd; color:#8c2b21; border-radius:12px; padding:12px 14px; font-size:14.5px; line-height:1.5; }
@@ -60,9 +60,10 @@
   <main>
     <section class="card">
       <div id="confirmView">
-        <div class="card-head"><h2>Confirm</h2></div>
+        <div class="card-head"><span class="num">1</span><h2>Confirm</h2></div>
         <p class="greeting" id="greeting"></p>
         <p class="seat">Your seat and badge will be kept ready in your name.</p>
+        <p class="confirmline">Confirm in less than one minute — just tap Confirm, your name is already ready.</p>
         <div class="chips">
           <span class="chip"><b>28 Dec</b> · Day 1</span>
           <span class="chip"><b>29 Dec</b> · Day 2</span>
@@ -72,7 +73,8 @@
         <div id="actions">
           <button class="btn" id="confirmBtn" type="button">Confirm My Attendance</button>
           <div class="small">
-            <button type="button" class="altBtn" data-answer="Maybe, I will confirm soon">Maybe, I will confirm soon</button><br>
+            Maybe, or cannot attend?<br>
+            <button type="button" class="altBtn" data-answer="Maybe, I will confirm soon">Still tap here and let us know</button> — it helps us plan for you.<br>
             <button type="button" class="altBtn" data-answer="Sorry, I cannot attend">Sorry, I cannot attend</button>
           </div>
         </div>
