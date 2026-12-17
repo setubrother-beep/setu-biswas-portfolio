@@ -1,0 +1,39 @@
+name: Fix MultiTrack wording
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update wording
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('multitrack/index.html')
+          s = p.read_text(encoding='utf-8')
+          reps = [
+            ('<b>14</b><span>Days free</span>', '<b>31</b><span>Dec — free until</span>'),
+            ('Free for 14 days · then on <b>Google Play — $4.99</b>', 'Free until 31 December · then <b>$4.99</b>'),
+            ('Free 14 days · Then Google Play $4.99', 'Free until 31 December · Then $4.99'),
+            ('Free for 14 days.', 'Free until 31 December.'),
+          ]
+          for old, new in reps:
+              n = s.count(old)
+              print(old, n)
+              assert n >= 1, old
+              s = s.replace(old, new)
+          assert 'Google Play' not in s
+          assert '14 days' not in s
+          assert 'Days free' not in s
+          p.write_text(s, encoding='utf-8')
+          PY
+      - name: Commit
+        run: |
+          rm .github/workflows/fix-multitrack-wording.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fix MultiTrack free until 31 December wording"
+          git push
