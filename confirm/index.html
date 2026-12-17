@@ -111,7 +111,7 @@
   // They are never shown as fields — the guest only sees the Confirm button.
   var q = new URLSearchParams(window.location.search);
   function clean(v){ return (v || "").trim().slice(0, 120); }
-  var guestName = clean(q.get("n")), guestPhone = clean(q.get("p")), guestOrg = clean(q.get("o"));
+  var guestName = clean(q.get("n") || q.get("g")), guestPhone = clean(q.get("p")), guestOrg = clean(q.get("o"));
 
   if (guestName) {
     var g = document.getElementById("greeting");
