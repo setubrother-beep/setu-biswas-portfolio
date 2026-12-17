@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SetuBro CMS — Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#e8edf7}
+header{padding:18px 20px;border-bottom:1px solid #22304d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font-size:20px;letter-spacing:.18em;margin:0}h1 span{color:#d4a24e}
+main{max-width:880px;margin:0 auto;padding:20px}
+.card{background:#111a2e;border:1px solid #22304d;border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:13px;letter-spacing:.22em;color:#d4a24e;margin:0 0 14px}
+label{display:block;font-size:12px;color:#9fb0cc;margin:10px 0 4px}
+input,textarea{width:100%;background:#0b1220;border:1px solid #2a3a5c;border-radius:8px;color:#fff;padding:10px;font:inherit}
+button{background:#d4a24e;color:#111;border:0;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:#d4a24e;border:1px solid #d4a24e}
+button.small{padding:6px 12px;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.item{border:1px solid #22304d;border-radius:10px;padding:12px;margin:10px 0}
+#msg{white-space:pre-wrap;color:#9fe8b1;font-size:14px}
+small{color:#9fb0cc}
+</style></head><body>
+<header><h1>SETUBRO <span>CMS</span></h1><div class="row"><button class="ghost small" onclick="loadLive()">Reload live content</button><button onclick="publish()">Publish live</button></div></header>
+<main>
+<div class="card"><h2>LOGIN (ONE TIME)</h2>
+<label>GitHub token (kept only in this browser, never sent anywhere except GitHub)</label>
+<input id="token" type="password" placeholder="github_pat_...">
+<div class="row" style="margin-top:10px"><button class="small" onclick="saveToken()">Save token</button><small>Repo: setubrother-beep/setu-biswas-portfolio · File: content/site.json</small></div>
+<p id="msg"></p></div>
+<div class="card"><h2>ANNOUNCEMENT BAR</h2>
+<label>Text</label><input id="ann"><label>Link</label><input id="annLink">
+<label><input type="checkbox" id="annOn" style="width:auto"> Show announcement</label>
+<label>Offer line</label><input id="offer"></div>
+<div class="card"><h2>APPS</h2><div id="apps"></div><button class="ghost small" onclick="addItem('apps')">+ Add app</button></div>
+<div class="card"><h2>NEWS / POSTS</h2><div id="news"></div><button class="ghost small" onclick="addItem('news')">+ Add news</button></div>
+<div class="card"><h2>BACKUP</h2><div class="row"><button class="ghost small" onclick="download()">Download content JSON</button></div></div>
+<p><small>© Setu · Edit here → Publish live → setubro.com updates in about a minute. No code needed.</small></p>
+</main>
+<script>
+const REPO='setubrother-beep/setu-biswas-portfolio',PATH='content/site.json';
+let data=null;
+const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
+$('token').value=localStorage.getItem('sb_cms_token')||'';
+function saveToken(){localStorage.setItem('sb_cms_token',$('token').value.trim());msg('Token saved in this browser.')}
+async function loadLive(){try{const r=await fetch('/content/site.json?v='+Date.now());data=await r.json();render();msg('Live content loaded.')}catch(e){msg('Could not load /content/site.json yet — publish once first, or check connection.')}}
+function field(label,val,on){return `<label>${label}</label><input value="${(val||'').replace(/"/g,'&quot;')}" oninput="${on}">`}
+function render(){
+ $('ann').value=data.settings.announcement||'';$('annLink').value=data.settings.announcementLink||'';
+ $('annOn').checked=!!data.settings.announcementOn;$('offer').value=data.settings.offer||'';
+ for(const k of['apps','news']){$(k).innerHTML=data[k].map((it,i)=>`<div class="item">
+  ${field(k==='apps'?'Name':'Title',k==='apps'?it.name:it.title,`data.${k}[${i}].${k==='apps'?'name':'title'}=this.value`)}
+  ${field('Text',it.desc||it.text,`data.${k}[${i}].${k==='apps'?'desc':'text'}=this.value`)}
+  ${field('Link',it.link,`data.${k}[${i}].link=this.value`)}
+  ${k==='apps'?field('Badge',it.badge,`data.apps[${i}].badge=this.value`):field('Date',it.date,`data.news[${i}].date=this.value`)}
+  <div class="row" style="margin-top:8px"><label style="margin:0"><input type="checkbox" style="width:auto" ${it.on?'checked':''} onchange="data.${k}[${i}].on=this.checked"> Visible</label>
+  <button class="ghost small" onclick="data.${k}.splice(${i},1);render()">Delete</button></div></div>`).join('')}
+}
+function addItem(k){data[k].unshift(k==='apps'?{name:'New app',desc:'',link:'',badge:'',on:true}:{date:new Date().toISOString().slice(0,10),title:'New post',text:'',link:'',on:true});render()}
+function collect(){data.settings.announcement=$('ann').value;data.settings.announcementLink=$('annLink').value;data.settings.announcementOn=$('annOn').checked;data.settings.offer=$('offer').value;data.updated=new Date().toISOString().slice(0,10)}
+function download(){collect();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='site.json';a.click()}
+async function publish(){
+ collect();const tok=localStorage.getItem('sb_cms_token')||$('token').value.trim();
+ if(!tok){msg('First save your GitHub token above.');return}
+ msg('Publishing…');
+ const api=`https://api.github.com/repos/${REPO}/contents/${PATH}`;
+ const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+ let sha;const g=await fetch(api,{headers:h});if(g.ok)sha=(await g.json()).sha;
+ const body={message:'CMS update '+data.updated,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))))};if(sha)body.sha=sha;
+ const r=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify(body)});
+ msg(r.ok?'Published. setubro.com updates in about a minute.':'Publish failed ('+r.status+'). Check token permission: Contents read/write for this repo.');
+}
+loadLive();
+</script></body></html>
