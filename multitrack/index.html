@@ -3,31 +3,67 @@
 <meta name="description" content="SetuBro PRO MultiTrack 8. A full multi-track studio in your pocket: 32 tracks at a time and 11 advanced plugins in chain order. Free until 31 December, then US$14.99.">
 <link rel="canonical" href="https://setubro.com/multitrack/">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07101e;color:#eef2f7;font-family:Montserrat,system-ui,sans-serif;font-weight:300}
-a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid #ffffff22}
-.logo{letter-spacing:.45em;font-size:20px} .pill{background:#fff;color:#07101e;border-radius:6px;padding:3px 8px;font-size:11px;letter-spacing:.1em;font-weight:700;vertical-align:middle}
-.hero{text-align:center;padding:70px 5vw 40px} .kicker{color:#c9a45c;letter-spacing:.35em;font-size:12px}
-h1{font-weight:200;letter-spacing:.35em;font-size:clamp(34px,7vw,76px);margin:24px 0 10px}h1 b{color:#c9a45c;font-weight:600}
-.sub{letter-spacing:.3em;color:#aebdd0;font-size:13px} .stats{display:flex;gap:60px;justify-content:center;margin:50px 0;flex-wrap:wrap}
-.stats div{text-align:center}.stats strong{display:block;font-size:64px;font-weight:200}.stats span{letter-spacing:.3em;font-size:11px;color:#aebdd0}
-.price{letter-spacing:.25em}.price b{color:#fff} .btn{display:inline-block;background:#c9a45c;color:#07101e;padding:18px 42px;letter-spacing:.3em;font-weight:700;text-decoration:none;margin:28px 8px}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:#07101e;color:#eef2f7;font-family:Montserrat,system-ui,sans-serif;font-weight:300}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 5vw;border-bottom:1px solid #ffffff22}
+.logo{letter-spacing:.35em;font-size:17px;white-space:nowrap}
+.pill{background:#fff;color:#07101e;border-radius:6px;padding:3px 8px;font-size:11px;letter-spacing:.1em;font-weight:700;vertical-align:middle}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{border-radius:999px;padding:8px 14px;letter-spacing:.14em;font-size:11px;text-decoration:none;white-space:nowrap}
+nav a.on{border:1px solid #c9a45c}nav a.off{border:1px solid #ffffff55}
+nav b{color:#c9a45c}
+main{max-width:1180px;margin:0 auto}
+.hero{text-align:center;padding:44px 5vw 8px}
+.kicker{color:#c9a45c;letter-spacing:.3em;font-size:11px}
+h1{font-weight:200;letter-spacing:.22em;font-size:clamp(32px,8vw,72px);margin:18px 0 8px;line-height:1.15}
+h1 b{color:#c9a45c;font-weight:600}
+.sub{letter-spacing:.24em;color:#aebdd0;font-size:12px;line-height:1.9}
+.countdown{display:block;width:fit-content;max-width:94vw;margin:26px auto 0;padding:11px 20px;border:1px solid rgba(201,164,92,.6);border-radius:999px;background:rgba(201,164,92,.1);color:#e8c88f;font-size:13px;font-weight:700;letter-spacing:.16em;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cta{margin:26px auto 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 5vw}
+.btn{display:inline-block;background:#c9a45c;color:#07101e;padding:17px 34px;border-radius:10px;letter-spacing:.22em;font-size:13px;font-weight:700;text-decoration:none;text-align:center}
 .btn2{border:1px solid #c9a45c;color:#eef2f7;background:none}
-section{padding:50px 5vw}h2{font-weight:200;letter-spacing:.35em;text-align:center;font-size:clamp(24px,4vw,40px)}
-.lead{text-align:center;color:#aebdd0;max-width:760px;margin:0 auto 40px;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;max-width:1280px;margin:auto}
-figure{margin:0;background:#0b182b;border:1px solid #ffffff1c;border-radius:14px;overflow:hidden}figure img{width:100%;height:auto;display:block}
-figcaption{padding:16px}figcaption b{display:block;letter-spacing:.12em;font-size:14px}figcaption span{color:#aebdd0;font-size:13px}
-.chain{text-align:center;color:#aebdd0;letter-spacing:.15em;line-height:2;padding:0 5vw 40px}
-footer{text-align:center;padding:40px;color:#8fa0b5;border-top:1px solid #ffffff22;letter-spacing:.2em;font-size:12px}
+.price{letter-spacing:.2em;font-size:13px;line-height:2;margin:22px 0 0;color:#cdd8e6}
+.price b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:38px auto 6px;padding:0 5vw;text-align:center}
+.stats div{border:1px solid #ffffff1c;border-radius:14px;padding:20px 6px;background:#0b182b}
+.stats strong{display:block;font-size:clamp(34px,9vw,56px);font-weight:200;line-height:1.1}
+.stats span{display:block;letter-spacing:.18em;font-size:10px;color:#aebdd0;line-height:1.8;margin-top:6px}
+section{padding:52px 5vw 10px}
+h2{font-weight:200;letter-spacing:.28em;text-align:center;font-size:clamp(22px,6vw,38px);margin:0 0 14px;line-height:1.4}
+.lead{text-align:center;color:#aebdd0;max-width:700px;margin:0 auto 36px;line-height:1.85;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:1080px;margin:auto}
+figure{margin:0;background:#0b182b;border:1px solid #ffffff1c;border-radius:14px;overflow:hidden}
+figure img{width:100%;height:auto;display:block}
+figcaption{padding:13px 14px}
+figcaption b{display:block;letter-spacing:.08em;font-size:13px;line-height:1.5}
+figcaption span{color:#aebdd0;font-size:12px;line-height:1.6}
+.chain{text-align:center;color:#8fa0b5;letter-spacing:.12em;font-size:11px;line-height:2.1;padding:34px 6vw 6px;max-width:900px;margin:auto}
+.bottom{text-align:center;padding:30px 5vw 54px}
+.soon{color:#8fa0b5;letter-spacing:.24em;font-size:11px;margin-top:18px}
+footer{text-align:center;padding:34px 5vw;color:#8fa0b5;border-top:1px solid #ffffff22;letter-spacing:.18em;font-size:11px;line-height:2}
+@media(max-width:430px){
+ header{justify-content:center;text-align:center}
+ .hero{padding-top:34px}
+ .cta{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
+ .countdown{font-size:12px;letter-spacing:.1em;padding:11px 14px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
 </style></head><body>
-<header><div class="logo">◇ SETUBRO <span class="pill">PRO</span></div><nav style="display:flex;gap:10px"><a href="/multitrack/" style="border:1px solid #c9a45c;border-radius:999px;padding:9px 16px;letter-spacing:.2em;font-size:12px;text-decoration:none"><b style="color:#c9a45c">8</b> MULTITRACK 8</a><a href="/vintage/" style="border:1px solid #ffffff55;border-radius:999px;padding:9px 16px;letter-spacing:.2em;font-size:12px;text-decoration:none"><b style="color:#e3b76b">V</b> VINTAGE</a></nav></header>
-<main><div class="hero"><div class="kicker">OFFICIAL RELEASE · 16 DECEMBER 2026</div>
-<h1>MULTITRACK <b>8</b></h1><div class="sub">ADD TRACK · ADD PLUGIN · RECORD</div>
-<div class="stats"><div><strong>32</strong><span>TRACKS AT A TIME</span></div><div><strong>11</strong><span>ADVANCED PLUGINS</span></div><div><strong>31</strong><span>DEC — FREE UNTIL</span></div></div>
+<header><div class="logo">◇ SETUBRO <span class="pill">PRO</span></div><nav><a class="on" href="/multitrack/"><b>8</b> MULTITRACK 8</a><a class="off" href="/vintage/"><b>V</b> VINTAGE</a></nav></header>
+<main>
+<div class="hero">
+<div class="kicker">OFFICIAL RELEASE · 16 DECEMBER 2026</div>
+<h1>MULTITRACK <b>8</b></h1>
+<div class="sub">ADD TRACK · ADD PLUGIN · RECORD</div>
+<div class="countdown" id="sb-countdown" role="timer">FREE UNTIL 31 DECEMBER</div>
+<div class="cta"><a class="btn" href="https://setubrother-beep.github.io/multitrack-8/?v=28-guest">OPEN MULTITRACK 8</a><a class="btn btn2" href="#plugins">SEE PLUGINS</a></div>
 <p class="price">FREE UNTIL 31 DECEMBER · THEN <b>US$14.99</b></p>
-<a class="btn" href="https://setubrother-beep.github.io/multitrack-8/">OPEN MULTITRACK 8</a><a class="btn btn2" href="#plugins">SEE PLUGINS</a></div>
+</div>
+<div class="stats"><div><strong>32</strong><span>TRACKS AT A TIME</span></div><div><strong>11</strong><span>ADVANCED PLUGINS</span></div><div><strong>31</strong><span>DEC — FREE UNTIL</span></div></div>
 <section id="plugins"><h2>11 ADVANCED PLUGINS</h2><p class="lead">A complete studio chain, in order — from console colour and voice shaping to tape, echo, bus glue and a final peak limiter. Built for a full DAW in your pocket, portrait on any screen.</p>
-<div class="grid"><figure><img src="img/p01.webp" alt="Console Pre C8" loading="lazy" width="440" height="550"><figcaption><b>01 · Console Pre C8</b><span>Console colour, drive and blend</span></figcaption></figure>
+<div class="grid">
+<figure><img src="img/p01.webp" alt="Console Pre C8" loading="lazy" width="440" height="550"><figcaption><b>01 · Console Pre C8</b><span>Console colour, drive and blend</span></figcaption></figure>
 <figure><img src="img/p02.webp" alt="Channel EQ 8E" loading="lazy" width="440" height="550"><figcaption><b>02 · Channel EQ 8E</b><span>Six-band channel equaliser</span></figcaption></figure>
 <figure><img src="img/p03.webp" alt="Visual Voice EQ" loading="lazy" width="440" height="550"><figcaption><b>03 · Visual Voice EQ</b><span>See and shape the voice</span></figcaption></figure>
 <figure><img src="img/p04.webp" alt="Noise Gate" loading="lazy" width="440" height="550"><figcaption><b>04 · Noise Gate</b><span>Clean silence between phrases</span></figcaption></figure>
@@ -40,5 +76,25 @@ footer{text-align:center;padding:40px;color:#8fa0b5;border-top:1px solid #ffffff
 <figure><img src="img/p11.webp" alt="Peak Limiter L8" loading="lazy" width="440" height="550"><figcaption><b>11 · Peak Limiter L8</b><span>Final ceiling, limiter last</span></figcaption></figure>
 </div></section>
 <p class="chain">CONSOLE PRE C8 → CHANNEL EQ 8E → VISUAL VOICE EQ → NOISE GATE → DE-ESSER S8 → FET F8 → OPTO 2T → TAPE 8 → ECHO-8 → BUS B8 → PEAK LIMITER L8</p>
-<div class="hero"><p class="price">FREE UNTIL 31 DECEMBER · THEN <b>US$14.99</b></p><a class="btn" href="https://setubrother-beep.github.io/multitrack-8/">OPEN MULTITRACK 8</a><p style="color:#8fa0b5;letter-spacing:.25em;font-size:12px">CHECKOUT OPENING SOON</p></div>
-</main><footer>SETUBRO PRO MULTITRACK 8 · © Setu</footer></body></html>
+<div class="bottom"><p class="price">FREE UNTIL 31 DECEMBER · THEN <b>US$14.99</b></p>
+<div class="cta"><a class="btn" href="https://setubrother-beep.github.io/multitrack-8/?v=28-guest">OPEN MULTITRACK 8</a></div>
+<p class="soon">CHECKOUT OPENING SOON</p></div>
+</main><footer>SETUBRO PRO MULTITRACK 8 · © Setu<br>setubro.com</footer>
+<script>
+/* SetuBro MultiTrack 8 guest countdown — free until end of 31 Dec 2026 Asia/Dhaka, then US$14.99. © Setu */
+(function(){
+  var END=Date.UTC(2026,11,31,17,59,59,999),el=document.getElementById('sb-countdown');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    if(document.hidden||!el)return;
+    var ms=END-Date.now();
+    if(ms<=0){el.textContent='FREE PERIOD ENDED \u00B7 US$14.99';return;}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;
+    var hh=Math.floor(s/3600);s-=hh*3600;var mm=Math.floor(s/60),ss=s-mm*60;
+    var t='FREE \u2014 '+d+(d===1?' DAY ':' DAYS ')+pad(hh)+':'+pad(mm)+':'+pad(ss)+' LEFT';
+    if(el.textContent!==t)el.textContent=t;
+  }
+  tick();setInterval(tick,1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+})();
+</script></body></html>
