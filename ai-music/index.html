@@ -6,52 +6,362 @@
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Setu Biswas">
 <meta name="copyright" content="Setu">
-<meta name="description" content="SetuBro AI Music — create music with SetuBro. Coming soon.">
-<title>SetuBro AI Music — Coming Soon</title>
+<meta name="description" content="SetuBro AI Music for Android — Turn the knob. Make the music. AI instrumentals, composed on your phone. Out 21 December 2026.">
+<meta property="og:title" content="SetuBro AI Music — Turn the knob. Make the music.">
+<meta property="og:description" content="AI instrumentals, composed on your phone. Set the tempo with a real copper knob, describe the sound or pick a style, and get two versions every time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://setubro.com/ai-music/">
+<title>SetuBro AI Music — Turn the knob. Make the music.</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:#081426;color:#edf1f7;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
-  header{border-bottom:1px solid #ffffff22;background:rgba(10,19,34,.9)}
-  .wrap{width:min(1100px,92vw);margin:0 auto}
-  .head{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
-  .logo{width:46px;height:46px;border-radius:50%;background:#0e2142;display:flex;align-items:center;justify-content:center;font-weight:800;color:#e3b76b;box-shadow:inset 0 0 0 2px #c9a45c}
-  .name{font-weight:700}.name small{display:block;font-weight:400;color:#93a2b9;letter-spacing:.14em;text-transform:uppercase;font-size:10px;margin-top:3px}
-  nav{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
-  nav a{border:1px solid #ffffff55;border-radius:999px;padding:9px 16px;letter-spacing:.2em;font-size:12px;text-decoration:none;color:inherit;white-space:nowrap}
-  nav a.active{border-color:#c7d3e6}
-  nav b{color:#e3b76b} nav a.active b{color:#dbe7f5}
-  main{flex:1;display:flex;align-items:center;padding:64px 0}
-  .kicker{letter-spacing:.28em;text-transform:uppercase;color:#c7d3e6;font-size:12px}
-  h1{font-size:clamp(44px,9vw,96px);line-height:1;margin:18px 0;font-weight:300;letter-spacing:.04em}
-  h1 b{font-weight:800}
-  p{color:#c3cede;font-size:clamp(17px,2.6vw,22px);line-height:1.6;max-width:640px}
-  .soon{display:inline-block;margin-top:22px;border:1px solid #c7d3e6;border-radius:999px;padding:11px 22px;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:#dbe7f5}
-  footer{border-top:1px solid #ffffff22;padding:22px 0;color:#93a2b9;font-size:14px}
-  footer a{color:#c3cede}
+:root{--bg:#0b0e13;--bg2:#0e1219;--panel:#161b24;--panel2:#1b212c;--line:#ffffff14;--ink:#f3f5f8;--muted:#9aa5b3;--copper:#dd8f52;--copper2:#eda96e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;background:radial-gradient(900px 520px at 78% 0%,#2a211a 0%,transparent 55%),radial-gradient(800px 500px at 8% 6%,#1a2432 0%,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,14,19,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.34em;font-size:13px;font-weight:600;white-space:nowrap}
+.brand .dia{color:var(--copper2);letter-spacing:0}
+.brand .pill{background:#e8ecf1;color:#111;border-radius:4px;padding:2px 7px;letter-spacing:.1em;font-size:9px;font-weight:800}
+.brand .sep{width:1px;height:16px;background:#ffffff2a}
+.brand .sub{color:#cfd7e1;font-size:11px}
+nav{margin-left:auto;display:flex;align-items:center;gap:30px;font-size:14px;color:#d6dde7}
+nav a:hover{color:#fff}
+.getapp{white-space:nowrap;background:#f2f4f7;color:#0d1015!important;font-weight:700;padding:10px 18px;border-radius:999px}
+section{padding:96px 0}
+.kicker{color:var(--copper);letter-spacing:.34em;font-size:11px;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:20px 0 22px}
+h1 .copper{color:var(--copper);display:block}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:16px 0 18px}
+.lede{color:var(--muted);font-size:18px;line-height:1.65;max-width:520px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px}
+.btn.white{background:#f2f4f7;color:#0d1015}
+.btn.dark{background:#1c232f;border:1px solid var(--line);color:var(--ink)}
+.out{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:#171d27;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-size:13px;color:#d6dde7}
+.out b{background:linear-gradient(145deg,#e8a468,#b96f38);color:#1a120a;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:84px 0 96px}
+.phones{position:relative;min-height:620px}
+.phones .phone{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:3}
+.phones .behind{opacity:.45;filter:brightness(.75);z-index:1}
+.phones .behind.l{transform:translateX(-118%) scale(.9);top:56px}
+.phones .behind.r{transform:translateX(18%) scale(.9);top:56px}
+/* phone */
+.phone{width:302px;max-width:86vw;background:linear-gradient(165deg,#222a36,#141a23 60%);border:1px solid #ffffff26;border-radius:44px;padding:20px 18px 16px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 1px 0 #ffffff22}
+.phone .top{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.3em;color:#c9d2de}
+.phone .top .sp{flex:1}
+.chipbtn{background:#262f3c;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:11px;letter-spacing:0;color:#dbe3ec}
+.phone h3{font-size:24px;letter-spacing:-.02em;margin:16px 0 14px}
+.knobcard{background:#1c232f;border:1px solid var(--line);border-radius:24px;padding:18px 14px 14px;text-align:center}
+.knobrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mini{display:grid;gap:8px}
+.mini span{background:#262f3c;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:12px;font-weight:700;min-width:52px}
+.mini small{display:block;font-size:8px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.knob{width:118px;height:118px;border-radius:50%;margin:0 auto;position:relative;background:conic-gradient(from 210deg,#f4f6f8 0deg 150deg,#39434f 150deg 360deg);display:flex;align-items:center;justify-content:center}
+.knob::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#1c232f}
+.knob i{position:relative;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3c8,#dfa96f 45%,#9c5f33 80%,#6f3f1e);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 2px 6px #ffffff88}
+.knob i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:24px;margin-left:-2px;border-radius:3px;background:#5a3418}
+.bpm{font-size:24px;font-weight:800;margin-top:10px}
+.bpm small{font-size:10px;letter-spacing:.24em;color:var(--muted)}
+.prompt{margin-top:14px;background:#1c232f;border:1px solid var(--line);border-radius:18px;padding:14px 48px 14px 14px;font-size:13px;line-height:1.45;color:#dbe3ec;position:relative;text-align:left}
+.prompt .plus{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#f2f4f7;color:#111;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tags span{background:#232b37;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;color:#cfd7e1}
+.tags span.on{background:#f2f4f7;color:#111;font-weight:700}
+.createbtn{margin-top:16px;background:linear-gradient(#ffffff,#dfe5ec);color:#10141a;border-radius:999px;padding:16px;text-align:center;font-weight:800;font-size:16px}
+.createbtn small{font-weight:500;color:#6a7482;font-size:12px}
+.tabbar{display:flex;justify-content:space-around;margin-top:16px;color:#8b96a5;font-size:17px}
+.tabbar .on{background:#262f3c;color:#fff;border-radius:999px;padding:6px 16px}
+/* features */
+.center{text-align:center}
+.center .lede{margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:30px 28px;text-align:left}
+.card .ic{width:52px;height:52px;border-radius:50%;background:#242d3a;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--copper2);margin-bottom:22px}
+.card h4{font-size:19px;letter-spacing:-.01em;margin-bottom:10px}
+.card p{color:var(--muted);line-height:1.6;font-size:15px}
+/* splits */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .phone{margin:0 auto}
+.duo{position:relative;min-height:600px}
+.duo .phone{position:absolute;left:0;top:0;width:272px}
+.duo .phone.front{left:auto;right:0;top:64px;z-index:2}
+ul.tick{list-style:none;margin-top:26px;display:grid;gap:14px;color:#d6dde7;font-size:15px;line-height:1.55}
+ul.tick li{padding-left:22px;position:relative}
+ul.tick li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--copper)}
+/* phone extras */
+.ver{background:#1c232f;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.ver .row{display:flex;gap:12px;align-items:center}
+.cover{width:44px;height:44px;border-radius:10px;background:linear-gradient(160deg,#e07840,#5a2418 60%,#1c1210);flex:0 0 auto}
+.ver b{font-size:14px}.ver small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.wave{height:26px;margin-top:12px;border-radius:6px;background:repeating-linear-gradient(90deg,#aeb9c6 0 3px,transparent 3px 7px);opacity:.75;mask-image:linear-gradient(90deg,#000,#0008)}
+.bigcover{height:230px;border-radius:20px;background:linear-gradient(180deg,#8a3b22,#3d1a12 55%,#140d0c);position:relative;overflow:hidden}
+.bigcover::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:75%;background:radial-gradient(50% 100% at 30% 100%,#0e0a09 60%,transparent 61%),radial-gradient(55% 110% at 72% 100%,#0a0707 60%,transparent 61%)}
+.player{margin-top:16px}
+.player b{font-size:17px}.player small{display:block;color:var(--muted);margin-top:3px}
+.controls{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:16px;font-size:18px;color:#cfd7e1}
+.controls .play{width:56px;height:56px;border-radius:50%;background:#f2f4f7;color:#111;display:flex;align-items:center;justify-content:center;font-size:18px}
+.recrow{display:flex;gap:8px;margin-top:14px}
+.recitem{display:flex;gap:12px;align-items:center;margin-top:16px}
+.recitem b{font-size:14px}.recitem small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.timer{text-align:center;font-size:24px;font-weight:800;letter-spacing:.06em;margin:30px 0 14px}
+.recbtn{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff7a6e,#e53224 65%);border:4px solid #f2f4f7;margin:0 auto;box-shadow:0 14px 34px rgba(229,50,36,.35)}
+.trimwave{height:92px;border:1px solid #ffffff33;border-radius:14px;background:repeating-linear-gradient(90deg,#e8edf3 0 4px,transparent 4px 9px);opacity:.9;margin-top:14px}
+.fadeknobs{display:flex;justify-content:space-around;margin-top:20px;text-align:center;color:var(--muted);font-size:11px}
+.fadeknobs .fk{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3c8,#dfa96f 50%,#8a552c);margin:0 auto 8px;position:relative}
+.fadeknobs .fk::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:17px;margin-left:-1.5px;background:#5a3418;border-radius:2px}
+/* steps + download */
+.step .num{color:var(--copper);font-size:13px;font-weight:700;letter-spacing:.2em;margin-bottom:44px}
+.banner{margin-top:8px;background:linear-gradient(100deg,#171d27 45%,#3a2a1e);border:1px solid var(--line);border-radius:28px;padding:44px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.appicon{width:104px;height:104px;border-radius:26px;background:linear-gradient(165deg,#232b37,#12171f);border:1px solid #ffffff22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:9px;letter-spacing:.3em;color:#cfd7e1}
+.appicon .knob{width:56px;height:56px}.appicon .knob i{width:42px;height:42px}
+.banner h2{margin:8px 0 8px;font-size:clamp(30px,4vw,44px)}
+.banner .dl{margin-left:auto;text-align:center}
+.banner .dl small{display:block;color:var(--muted);margin-top:12px;font-size:13px}
+footer{border-top:1px solid var(--line);padding:30px 0 38px;color:var(--muted);font-size:14px}
+.foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot .right{margin-left:auto}
+@media(max-width:900px){
+  nav a:not(.getapp){display:none}
+  .brand{letter-spacing:.2em;font-size:11px;gap:7px}
+  .getapp{padding:9px 14px;font-size:13px}
+  section{padding:68px 0}
+  .hero{grid-template-columns:1fr;padding:56px 0 68px}
+  .phones{min-height:600px}
+  .grid3{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:40px}
+  .duo{min-height:580px;max-width:430px;margin:0 auto;width:100%}
+  .banner{padding:34px 26px}
+  .banner .dl{margin-left:0}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap head">
-    <div class="logo">SB</div>
-    <div class="name">Setu Biswas<small>Audio Maker &middot; Visual Maker</small></div>
+    <a class="brand" href="/"><span class="dia">&#9670;</span>SETUBRO<span class="pill">PRO</span><span class="sep"></span><span class="sub">AI MUSIC</span></a>
     <nav>
-      <a href="/multitrack/"><b>8</b> MULTITRACK 8</a>
-      <a href="/vintage/"><b>V</b> VINTAGE</a>
-      <a class="active" href="/ai-music/" aria-current="page"><b>AI</b> MUSIC</a>
+      <a href="#features">Features</a>
+      <a href="#create">Create</a>
+      <a href="#record">Record</a>
+      <a href="#download">Download</a>
+      <a class="getapp" href="#download">Get the app</a>
     </nav>
   </div>
 </header>
 <main>
-  <div class="wrap">
-    <div class="kicker">SetuBro</div>
-    <h1><b>AI</b> MUSIC</h1>
-    <p>Create music with SetuBro.</p>
-    <span class="soon">Coming Soon</span>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">SetuBro AI Music for Android</div>
+    <h1>Turn the knob.<span class="copper">Make the music.</span></h1>
+    <p class="lede">AI instrumentals, composed on your phone. Set the tempo with a real copper knob, describe the sound or pick a style, and get two versions every time.</p>
+    <div class="btns">
+      <a class="btn white" href="#download">Download for Android</a>
+      <a class="btn dark" href="#features">See the features</a>
+    </div>
+    <span class="out"><b>21</b> Out 21 December 2026</span>
   </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone behind l"><div class="top">SETUBRO</div><h3>Monsoon Night</h3><div class="bigcover"></div><div class="player"><b>Monsoon Night</b><small>Cinematic &middot; Version A</small></div></div>
+    <div class="phone behind r"><div class="top">SETUBRO</div><h3>Trim and fade</h3><div class="trimwave"></div><div class="fadeknobs"><div><div class="fk"></div>Fade in</div><div><div class="fk"></div>Fade out</div></div></div>
+    <div class="phone">
+      <div class="top"><span class="dia" style="color:var(--copper2)">&#9670;</span>SETUBRO<span class="sp"></span><span class="chipbtn">Best &#9662;</span></div>
+      <h3>Create</h3>
+      <div class="knobcard">
+        <div class="knobrow">
+          <div class="mini"><span><small>KEY</small>Dm</span><span><small>TIME</small>4/4</span></div>
+          <div class="knob"><i></i></div>
+          <div class="mini"><span><small>LENGTH</small>2:00</span><span>TAP</span></div>
+        </div>
+        <div class="bpm">92 <small>BPM</small></div>
+      </div>
+      <div class="prompt">Slow cinematic build, warm strings, taiko hits, rain at night<span class="plus">+</span></div>
+      <div class="tags"><span class="on">Cinematic</span><span>Lo-fi</span><span>Bangla Folk</span><span>Rock</span><span>Calm</span><span class="on">Epic</span><span>Emotional</span><span>Dark</span></div>
+      <div class="createbtn">&#9836; Create <small>2 versions</small></div>
+      <div class="tabbar"><span>&#8962;</span><span class="on">&#9836;</span><span>&#9679;</span><span>&#9776;</span><span>&#10022;</span></div>
+    </div>
+  </div>
+</div>
+<section id="features">
+  <div class="wrap center">
+    <div class="kicker">Special Features</div>
+    <h2>A studio feel, in your pocket.</h2>
+    <p class="lede">Everything you need to make an instrumental, from the first idea to the final fade.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">&#9719;</div><h4>Copper tempo knob</h4><p>Turn it to set the BPM, then set the key, time and length.</p></div>
+      <div class="card"><div class="ic">&#8862;</div><h4>Two versions</h4><p>Every create gives you version A and version B. Keep one, or keep both.</p></div>
+      <div class="card"><div class="ic">&#9836;</div><h4>Record to music</h4><p>Record an idea on the phone, then make music from your recording.</p></div>
+      <div class="card"><div class="ic">&#8767;</div><h4>Trim and fade</h4><p>Set the start and end, fade in and fade out. The middle is never cut.</p></div>
+      <div class="card"><div class="ic">&#9873;</div><h4>Presets and history</h4><p>Save a sound you like and use it again with one tap.</p></div>
+      <div class="card"><div class="ic">&#8857;</div><h4>Bangla and English</h4><p>The whole app works in English and in Bangla.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="create">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Create</div>
+      <h2>A knob you can feel.</h2>
+      <p class="lede">The copper tempo knob turns under your finger with a soft tick. Set the BPM, then the key, time and length beside it.</p>
+      <ul class="tick">
+        <li>Describe your music in your own words, or just pick a style and a mood</li>
+        <li>Cinematic, Lo-fi, Bangla Folk, Rock and more</li>
+        <li>Best or Fast quality, your choice</li>
+      </ul>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="top"><span style="color:var(--copper2)">&#9670;</span>SETUBRO<span class="sp"></span><span class="chipbtn">Best &#9662;</span></div>
+      <h3>Create</h3>
+      <div class="knobcard">
+        <div class="knobrow">
+          <div class="mini"><span><small>KEY</small>Dm</span><span><small>TIME</small>4/4</span></div>
+          <div class="knob"><i></i></div>
+          <div class="mini"><span><small>LENGTH</small>2:00</span><span>TAP</span></div>
+        </div>
+        <div class="bpm">92 <small>BPM</small></div>
+      </div>
+      <div class="prompt">Slow cinematic build, warm strings, taiko hits, rain at night<span class="plus">+</span></div>
+      <div class="tags"><span class="on">Cinematic</span><span>Lo-fi</span><span>Bangla Folk</span><span>Rock</span><span>Calm</span><span class="on">Epic</span><span>Emotional</span><span>Dark</span></div>
+      <div class="createbtn">&#9836; Create <small>2 versions</small></div>
+      <div class="tabbar"><span>&#8962;</span><span class="on">&#9836;</span><span>&#9679;</span><span>&#9776;</span><span>&#10022;</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="duo" aria-hidden="true">
+      <div class="phone">
+        <div class="top"><span>&#8249;</span><span class="sp"></span>SETUBRO<span class="sp"></span></div>
+        <h3 style="font-size:21px">2 versions ready</h3>
+        <div class="ver"><div class="row"><div class="cover"></div><div><b>Version A</b><small>Monsoon Night &middot; 2:00</small></div></div><div class="wave"></div></div>
+        <div class="ver"><div class="row"><div class="cover"></div><div><b>Version B</b><small>Monsoon Night &middot; 1:58</small></div></div><div class="wave"></div></div>
+        <div class="tags"><span class="on">Keep A</span><span>Keep both</span><span>A/B</span><span>Try again</span><span>Variation</span></div>
+        <div class="tabbar"><span>&#8962;</span><span class="on">&#9836;</span><span>&#9679;</span><span>&#9776;</span><span>&#10022;</span></div>
+      </div>
+      <div class="phone front">
+        <div class="top"><span>&#8249;</span><span class="sp"></span>SETUBRO<span class="sp"></span><span>&#8942;</span></div>
+        <div class="bigcover" style="margin-top:16px"></div>
+        <div class="player"><b>Monsoon Night</b><small>Cinematic &middot; Version A</small></div>
+        <div class="wave"></div>
+        <div class="controls"><span>&#9198;</span><span class="play">&#10074;&#10074;</span><span>&#9197;</span></div>
+        <div class="tabbar"><span>&#8962;</span><span class="on">&#9836;</span><span>&#9679;</span><span>&#9776;</span><span>&#10022;</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker">Two Versions</div>
+      <h2>Two takes. Keep the best.</h2>
+      <p class="lede">Each create gives you version A and version B of the same idea. Play them side by side, compare with A/B, then keep one or both.</p>
+      <ul class="tick">
+        <li>Try again, or make a variation of the one you like</li>
+        <li>Covers drawn on your phone for every track</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Record</div>
+      <h2>Record it. Play it.<br>Make it music.</h2>
+      <p class="lede">A simple recorder lives right in the app. Save and share your recordings, or turn one into a full instrumental.</p>
+      <ul class="tick">
+        <li>Record, play, rename, save and share</li>
+        <li>Make music from any recording</li>
+      </ul>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="top"><span>&#9670;</span><span class="sp"></span><span style="letter-spacing:0;font-size:19px;font-weight:800;color:#fff">Record</span><span class="sp"></span><span>&#8981;</span></div>
+      <div class="recrow tags" style="margin-top:18px"><span class="on">All</span><span>Notes</span><span>Made into music</span></div>
+      <div class="ver"><b style="font-size:14px">Take idea, humming</b><small style="display:block;color:var(--muted);font-size:11px;margin-top:2px">Today, 11:32 AM &middot; Made into music</small><div class="wave"></div>
+      <div class="tags"><span class="on">&#9836; Make music</span><span>&#9654;</span><span>&#8599;</span></div></div>
+      <div class="recitem"><div class="cover"></div><div><b>Guitar riff</b><small>Yesterday &middot; 0:44</small></div></div>
+      <div class="recitem"><div class="cover"></div><div><b>Melody for the chorus</b><small>Dec 17 &middot; 0:36</small></div></div>
+      <div class="timer">00:00.0</div>
+      <div class="recbtn"></div>
+      <div class="tabbar"><span>&#8962;</span><span>&#9836;</span><span class="on">&#9679;</span><span>&#9776;</span><span>&#10022;</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="duo" aria-hidden="true">
+      <div class="phone">
+        <div class="top"><span>&#10005;</span><span class="sp"></span>SETUBRO<span class="sp"></span><span class="chipbtn">Save</span></div>
+        <h3 style="font-size:21px">Trim and fade</h3>
+        <div class="ver"><div class="row"><div class="cover"></div><div><b>Monsoon Night</b><small>New length 2:00</small></div></div></div>
+        <div class="trimwave"></div>
+        <div class="fadeknobs"><div><div class="fk"></div>Fade in<br><b style="color:#fff">2s</b></div><div><div class="fk"></div>Fade out<br><b style="color:#fff">6s</b></div></div>
+        <p style="color:var(--muted);font-size:11px;line-height:1.5;margin-top:18px;text-align:center">Only the start and the end change, so the music in the middle stays whole.</p>
+      </div>
+      <div class="phone front">
+        <div class="top"><span style="color:var(--copper2)">&#9670;</span>SETUBRO<span class="sp"></span><span class="chipbtn">Best &#9662;</span></div>
+        <h3 style="font-size:21px">&#2479;&#2503;&#2480;&#2495; &#2453;&#2480;&#2497;&#2472;</h3>
+        <div class="knobcard">
+          <div class="knobrow">
+            <div class="mini"><span><small>KEY</small>Dm</span><span><small>TIME</small>4/4</span></div>
+            <div class="knob" style="width:104px;height:104px"><i style="width:78px;height:78px"></i></div>
+            <div class="mini"><span><small>LENGTH</small>2:00</span><span>TAP</span></div>
+          </div>
+          <div class="bpm">120 <small>BPM</small></div>
+        </div>
+        <div class="tags"><span class="on">Cinematic</span><span>Lo-fi</span><span>Bangla Folk</span><span>Rock</span><span>Calm</span><span class="on">Epic</span><span>Dark</span></div>
+        <div class="createbtn">&#9836; &#2479;&#2503;&#2480;&#2495; &#2453;&#2480;&#2497;&#2472; <small>2 versions</small></div>
+        <div class="tabbar"><span>&#8962;</span><span class="on">&#9836;</span><span>&#9679;</span><span>&#9776;</span><span>&#10022;</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker">Finish</div>
+      <h2>Trim, fade, done.</h2>
+      <p class="lede">Set where your track starts and ends, then turn the fade knobs. Only the start and the end change, so the music in the middle stays whole.</p>
+      <ul class="tick">
+        <li>Fade in and fade out with copper knobs</li>
+        <li>Save as a new copy, the original stays</li>
+        <li>Lock-screen and notification player controls</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <div class="kicker">How It Works</div>
+    <h2>Three steps to your track.</h2>
+    <div class="grid3">
+      <div class="card step"><div class="num">01</div><h4>Turn and pick</h4><p>Set the tempo with the knob, then choose a style and a mood or describe the sound.</p></div>
+      <div class="card step"><div class="num">02</div><h4>Create</h4><p>Tap Create. The app composes two versions of your instrumental.</p></div>
+      <div class="card step"><div class="num">03</div><h4>Keep and share</h4><p>Keep the best take, trim and fade it, then save or share it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="banner">
+      <div class="appicon"><div class="knob"><i></i></div>AI MUSIC</div>
+      <div>
+        <div class="kicker">Download</div>
+        <h2>SetuBro AI Music</h2>
+        <p style="color:var(--muted)">For Android. Out 21 December 2026.</p>
+      </div>
+      <div class="dl">
+        <a class="btn white" href="#download">Download for Android</a>
+        <small>Available from 21 December 2026</small>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <footer>
-  <div class="wrap">&copy; Setu &middot; <a href="/">setubro.com</a></div>
+  <div class="wrap foot">
+    <a class="brand" href="/"><span class="dia">&#9670;</span>SETUBRO<span class="pill">PRO</span><span class="sep"></span><span class="sub">AI MUSIC</span></a>
+    <span class="right">&copy; Setu. All rights reserved.</span>
+  </div>
 </footer>
 </body>
 </html>
