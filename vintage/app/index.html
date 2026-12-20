@@ -165,14 +165,6 @@ button{font-family:Inter,sans-serif;cursor:pointer;border:0;color:#d9d4cc}
 .pbtn:hover{background:linear-gradient(#dc9c61,#9b6232);color:#2a170a}
 .clip{cursor:pointer}.clip.sel{outline:2.5px solid #fff;outline-offset:-1px}
 .insRow{cursor:pointer}.insRow:hover{color:#e8c491}
-#portraitLock{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#4a3421,#241a12 55%,#120d09);text-align:center;padding:24px}
-.lockCard{border:1.5px solid #c98b56;border-radius:16px;padding:38px 34px;background:linear-gradient(#33291f,#1e1812);box-shadow:0 24px 70px #000;max-width:340px;width:100%}
-.lockBadge{display:inline-block;background:linear-gradient(#dc9c61,#9b6232);color:#2a170a;font-weight:700;font-size:12px;letter-spacing:2px;padding:5px 16px;border-radius:5px}
-.lockIcon{font-size:74px;color:#e8c491;margin:22px 0 6px;line-height:1}
-.lockCard h2{font-family:Garamond,serif;font-size:38px;letter-spacing:2px;color:#f2ead8;margin-bottom:12px}
-.lockCard p{font-size:18px;line-height:1.55;color:#d8c3a5}
-#lockBtn{margin-top:24px;background:linear-gradient(#dc9c61,#9b6232);color:#2a170a;font-weight:700;font-size:18px;padding:15px 30px;border-radius:9px;cursor:pointer;border:0;width:100%}
-.lockCopy{margin-top:18px;font-size:13px;letter-spacing:1.5px;color:#a98f6d}
 </style></head>
 <body><div id="wrap"><div id="stage">
 <div id="menu" class="abs"><b>SetuBro PRO</b><span>File</span><span>Edit</span><span>Track</span><span>Transport</span><span>Studio</span><span id="viewMenu">View</span><span>Help</span><div id="demoBadge">DEMO · MATTE STONE</div></div>
@@ -268,14 +260,37 @@ const panTxt=p=>{const v=Math.round(Math.abs(p)*100);return v===0?'C':(p<0?'L':'
 const panTxt2=p=>{const v=Math.round(Math.abs(p)*100);return v===0?'C':v+(p<0?' L':' R')};
 /* stage fit + zoom */
 let zoom=1,panX=0,panY=0;
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080)*zoom*(typeof viewZoom!=='undefined'?viewZoom:1);
- const x=zoom===1?(innerWidth-1920*s)/2:panX, y=zoom===1?(innerHeight-1080*s)/2:panY;
- $('#stage').style.transform=`translate(${x}px,${y}px) scale(${s})`;
- $('#zoomHint').style.display=(innerWidth<700&&zoom===1)?'block':'none';}
+/* Portrait phones (incl. Facebook in-app browser, where orientation/fullscreen
+   lock is blocked): rotate the whole 1920x1080 stage 90deg so the landscape
+   DAW is fully operable without rotating the phone. Hit-testing follows the
+   CSS transform; drag maths below converts screen -> stage coordinates. */
+function isPortraitPhone(){return innerHeight>innerWidth&&innerWidth<900;}
+function stageScale(){const r=$('#stage').getBoundingClientRect();
+ return isPortraitPhone()?r.height/1920:r.width/1920;}
+function stagePoint(e){const sr=$('#stage').getBoundingClientRect(),sc=stageScale();
+ return isPortraitPhone()
+  ?{x:(e.clientY-sr.top)/sc,y:(sr.right-e.clientX)/sc}
+  :{x:(e.clientX-sr.left)/sc,y:(e.clientY-sr.top)/sc};}
+function elStagePos(el){const r=el.getBoundingClientRect(),sr=$('#stage').getBoundingClientRect(),sc=stageScale();
+ return isPortraitPhone()
+  ?{x:(r.top-sr.top)/sc,y:(sr.right-r.right)/sc,bottom:(sr.right-r.left)/sc}
+  :{x:(r.left-sr.left)/sc,y:(r.top-sr.top)/sc,bottom:(r.bottom-sr.top)/sc};}
+function fit(){const vz=(typeof viewZoom!=='undefined'?viewZoom:1);
+ if(isPortraitPhone()){
+  const s=Math.min(innerHeight/1920,innerWidth/1080)*zoom*vz;
+  const x=(innerWidth+1080*s)/2+(zoom===1?0:panX), y=(innerHeight-1920*s)/2+(zoom===1?0:panY);
+  $('#stage').style.transform=`translate(${x}px,${y}px) rotate(90deg) scale(${s})`;
+ }else{
+  const s=Math.min(innerWidth/1920,innerHeight/1080)*zoom*vz;
+  const x=zoom===1?(innerWidth-1920*s)/2:panX, y=zoom===1?(innerHeight-1080*s)/2:panY;
+  $('#stage').style.transform=`translate(${x}px,${y}px) scale(${s})`;
+ }
+ $('#zoomHint').style.display=(innerWidth<700&&zoom===1&&!isPortraitPhone())?'block':'none';}
 addEventListener('resize',fit);
+addEventListener('orientationchange',()=>setTimeout(fit,60));
 let lastTap=0;
 $('#wrap').addEventListener('pointerdown',e=>{const now=Date.now();
- if(now-lastTap<320&&innerWidth<900){zoom=zoom===1?2.4:1;panX=innerWidth/2-e.clientX*zoom;panY=innerHeight/2-e.clientY*zoom;fit();}
+ if(now-lastTap<320&&innerWidth<900&&!isPortraitPhone()){zoom=zoom===1?2.4:1;panX=innerWidth/2-e.clientX*zoom;panY=innerHeight/2-e.clientY*zoom;fit();}
  lastTap=now;});
 /* tools */
 const toolIcons=['➤','▭','✂','🖊','◆','🔍','✕','☰'];
@@ -297,8 +312,8 @@ function makeKnob(parent,x,y,r,cream,get,set,label){
  const draw=()=>{const v=get();ptr.style.transform=`rotate(${-135+v*270}deg)`;};
  draw();
  let sy=0,sv=0;
- el.addEventListener('pointerdown',e=>{sy=e.clientY;sv=get();el.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation();});
- el.addEventListener('pointermove',e=>{if(e.buttons){set(clamp(sv+(sy-e.clientY)/160,0,1));draw();}});
+ el.addEventListener('pointerdown',e=>{sy=stagePoint(e).y;sv=get();el.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation();});
+ el.addEventListener('pointermove',e=>{if(e.buttons){set(clamp(sv+(sy-stagePoint(e).y)/160,0,1));draw();}});
  el.addEventListener('dblclick',()=>{set(0.5);draw();});
  if(label){const l=document.createElement('div');l.className='klabel';l.textContent=label;
   l.style.cssText=`left:${x-r-24}px;top:${y+r+16}px;width:${r*2+48}px`;parent.appendChild(l);}
@@ -314,8 +329,9 @@ function makeFader(parent,x,y,h,getDb,setDb,capW){
  const from01=p=>{for(let i=0;i<table.length-1;i++){const[a,pa]=table[i],[b,pb]=table[i+1];if(p<=pb)return a+(b-a)*(p-pa)/(pb-pa);}return 12;};
  const draw=()=>{cap.style.top=((1-to01(getDb()))*(h-26))+'px';};draw();
  let drag=false;
- const move=e=>{if(!drag)return;const r=el.getBoundingClientRect();const sc=r.height/h;
-  const p=clamp(1-((e.clientY-r.top)/sc-13)/(h-26),0,1);setDb(Math.round(from01(p)*10)/10);draw();};
+ const move=e=>{if(!drag)return;const r=el.getBoundingClientRect();
+  const localY=isPortraitPhone()?(r.right-e.clientX)/(r.width/h):(e.clientY-r.top)/(r.height/h);
+  const p=clamp(1-(localY-13)/(h-26),0,1);setDb(Math.round(from01(p)*10)/10);draw();};
  el.addEventListener('pointerdown',e=>{drag=true;el.setPointerCapture(e.pointerId);move(e);e.preventDefault();e.stopPropagation();});
  el.addEventListener('pointermove',move);el.addEventListener('pointerup',()=>drag=false);
  el.addEventListener('dblclick',()=>{setDb(0);draw();});
@@ -635,12 +651,11 @@ const menuDefs={
  View:[['Project',()=>toggleConsole(false)],['MixConsole',()=>toggleConsole(true)],
   ['Zoom fit',()=>setViewZoom(1)],['Zoom in',()=>setViewZoom(viewZoom*1.25)],['Zoom out',()=>setViewZoom(viewZoom/1.25)],
   ['Timeline zoom in',()=>setTlZoom(tlZoom*1.25)],['Timeline zoom out',()=>setTlZoom(tlZoom/1.25)],
-  ['Landscape lock info',()=>toast('Vintage is landscape — rotate your phone sideways')]],
+  ['Landscape view info',()=>toast('Vintage is landscape — portrait phones show it rotated, fully operable')]],
  Help:[['About © Setu',aboutPanel],['Keyboard shortcuts',()=>openPanel('Shortcuts','<p style="line-height:1.9;font-size:17px">Space — Play/Pause<br>F3 — MixConsole<br>Ctrl/Cmd+Z — Undo · Shift+Ctrl/Cmd+Z — Redo<br>Double-click knob/fader — reset<br>Click ruler/marker — seek</p>')],
-  ['Demo help',()=>openPanel('Demo help','<p style="line-height:1.7;font-size:17px">Every control works: menus, tools, inserts, routing, record (mic or simulated take), loop, metronome and WAV export. Landscape only on phones.</p>')]]};
+  ['Demo help',()=>openPanel('Demo help','<p style="line-height:1.7;font-size:17px">Every control works: menus, tools, inserts, routing, record (mic or simulated take), loop, metronome and WAV export. On portrait phones the console is shown rotated landscape, fully operable.</p>')]]};
 $$('#menu b, #menu span').forEach(el=>{const name=el.textContent.trim();el.style.cursor='pointer';
- el.onclick=e=>{e.stopPropagation();const r=el.getBoundingClientRect(),sr=$('#stage').getBoundingClientRect(),sc=sr.width/1920;
-  openDD((r.left-sr.left)/sc,30,menuDefs[name]||[]);};});
+ el.onclick=e=>{e.stopPropagation();openDD(elStagePos(el).x,30,menuDefs[name]||[]);};});
 function saveSession(){const blob=new Blob([snapshot()],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Vintage-Demo.setubro';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Session saved');}
@@ -702,8 +717,8 @@ function deleteClip(){if(!selClip){toast('Select a clip first');return;}pushHist
  TRACKS[selClip.track].clips.splice(selClip.clip,1);selClip=null;rebuildClips();toast('Clip deleted');}
 let dragClip=null;
 $('#lanes').addEventListener('pointerdown',e=>{const lane=e.target.closest('.lane');if(!lane)return;
- const i=[...$$('#lanes .lane')].indexOf(lane);const r=$('#timeline').getBoundingClientRect(),sc=r.width/820;
- const bar=clamp((e.clientX-r.left)/sc/102.5/tlZoom,0,7.99);const clipEl=e.target.closest('.clip');
+ const i=[...$$('#lanes .lane')].indexOf(lane);
+ const bar=clamp((stagePoint(e).x-666)/102.5/tlZoom,0,7.99);const clipEl=e.target.closest('.clip');
  if(toolIdx===3&&!clipEl){pushHistory();TRACKS[i].clips.push([Math.floor(bar),1,TRACKS[i].name+' clip']);rebuildClips();toast('Clip drawn on '+TRACKS[i].name);return;}
  if(toolIdx===4){toast(TRACKS[i].name+' automation point at bar '+(Math.floor(bar)+1));return;}
  if(toolIdx===5){setTlZoom(tlZoom*(e.shiftKey?0.8:1.25));return;}
@@ -714,17 +729,17 @@ $('#lanes').addEventListener('pointerdown',e=>{const lane=e.target.closest('.lan
  if(toolIdx===2){const c=TRACKS[i].clips[k];if(bar>c[0]+0.1&&bar<c[0]+c[1]-0.1){pushHistory();
    const right=[bar,c[0]+c[1]-bar,c[2]+' b'];c[1]=bar-c[0];TRACKS[i].clips.splice(k+1,0,right);rebuildClips();toast('Clip cut at bar '+(Math.floor(bar)+1));}
   else toast('Cut inside the clip');return;}
- dragClip={el:clipEl,i,k,startX:e.clientX,orig:TRACKS[i].clips[k][0],moved:false,bar};});
-$('#lanes').addEventListener('pointermove',e=>{if(!dragClip)return;const r=$('#timeline').getBoundingClientRect(),sc=r.width/820;
- const dx=(e.clientX-dragClip.startX)/sc/102.5/tlZoom;
+ dragClip={el:clipEl,i,k,startX:stagePoint(e).x,orig:TRACKS[i].clips[k][0],moved:false,bar};});
+$('#lanes').addEventListener('pointermove',e=>{if(!dragClip)return;
+ const dx=(stagePoint(e).x-dragClip.startX)/102.5/tlZoom;
  if(Math.abs(dx)>0.03){if(!dragClip.moved)pushHistory();dragClip.moved=true;
   const na=clamp(Math.round((dragClip.orig+dx)*4)/4,0,7.5);TRACKS[dragClip.i].clips[dragClip.k][0]=na;
   dragClip.el.style.left=(na*102.5)+'px';}});
 $('#lanes').addEventListener('pointerup',()=>{if(dragClip&&!dragClip.moved)seek(dragClip.bar);
  if(dragClip&&dragClip.moved)toast('Clip moved to bar '+(Math.floor(TRACKS[dragClip.i].clips[dragClip.k][0])+1));dragClip=null;});
 $('#ruler').style.cursor='pointer';
-$('#ruler').addEventListener('pointerdown',e=>{const r=$('#timeline').getBoundingClientRect(),sc=r.width/820;
- seek(clamp((e.clientX-r.left)/sc/102.5/tlZoom,0,7.99));});
+$('#ruler').addEventListener('pointerdown',e=>{
+ seek(clamp((stagePoint(e).x-666)/102.5/tlZoom,0,7.99));});
 $$('.marker').forEach((m,idx)=>{m.style.cursor='pointer';m.onclick=()=>{const starts=[0,2.85,5.65],ends=[2.8,5.6,7.1];
  locLBar=Math.floor(starts[idx]);locRBar=Math.floor(ends[idx]);syncLocs();seek(starts[idx]);setLoop(true);
  toast(m.textContent+' loop '+fmtLoc(locLBar)+' → '+fmtLoc(locRBar));};});
@@ -883,29 +898,14 @@ function deleteTrack(){if(!addedTrack||sel!==TRACKS.length-1){toast('Select the 
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}
  if(e.key==='Delete'||e.key==='Backspace'){if(e.target.tagName!=='INPUT')deleteClip();}
  if(e.key==='Escape'){closeDD();closePanel();}});
-/* landscape lock: never portrait DAW on phones */
-const lock=document.createElement('div');lock.id='portraitLock';
-lock.innerHTML=`<div class="lockCard"><div class="lockBadge">DEMO · MATTE STONE</div>
- <div class="lockIcon">⟳</div><h2>Rotate your phone</h2>
- <p>Vintage is landscape —<br>turn your phone sideways<br>to open the console.</p>
- <button id="lockBtn">Open landscape</button><div class="lockCopy">SetuBro PRO Vintage · © Setu</div></div>`;
-document.body.appendChild(lock);
-let lockTried=false;
-async function tryLandscapeLock(){try{if(screen.orientation&&screen.orientation.lock)
-  await screen.orientation.lock('landscape');}catch(e){}}
-lock.querySelector('#lockBtn').onclick=async()=>{try{
-  if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
- }catch(e){} tryLandscapeLock();};
-document.addEventListener('pointerdown',()=>{if(!lockTried){lockTried=true;tryLandscapeLock();}},{once:false});
-function checkPortrait(){const portrait=innerHeight>innerWidth&&innerWidth<900;
- lock.style.display=portrait?'flex':'none';}
-addEventListener('resize',checkPortrait);addEventListener('orientationchange',()=>setTimeout(checkPortrait,60));
-checkPortrait();syncLocs();syncRouting();tagClips();
+/* portrait phones: stage is CSS-rotated in fit() — no lock screen,
+   no orientation/fullscreen dependence (Facebook webview safe) */
+fit();syncLocs();syncRouting();tagClips();
 window.__vintageDemo={get playing(){return playing},TRACKS,chainVals,get bpm(){return bpm},
  get consoleView(){return consoleView},toggleConsole,setPlaying,seek,exportWav,toggleRecord,
  get recording(){return recording},get loopOn(){return loopOn},get metroOn(){return metroOn},
  get curPos(){return curPos},get sel(){return sel},get toolIdx(){return toolIdx},
- get locLBar(){return locLBar},get locRBar(){return locRBar},addTrack,undo,redo,
+ get locLBar(){return locLBar},get locRBar(){return locRBar},addTrack,undo,redo,isPortraitPhone,stagePoint,fit,
  get undoDepth(){return undoStack.length},selectTrack,setLoop,setMetro,pluginPanel,aboutPanel};
 
 /* init */
