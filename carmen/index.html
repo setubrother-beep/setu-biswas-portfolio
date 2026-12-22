@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="copyright" content="Setu"><meta name="author" content="Setu">
+<title>SetuBro Carmen</title>
+<meta name="theme-color" content="#161B22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carmen">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<div id="bg"></div>
+<div id="app">
+  <section class="scr" id="s-play"></section>
+  <section class="scr on" id="s-create"></section>
+  <section class="scr" id="s-rec"></section>
+  <section class="scr" id="s-lib"></section>
+  <section class="scr" id="s-set"></section>
+  <div id="dockCreate" class="dock"></div>
+  <div id="recPanel"></div>
+  <div id="pushdim"></div>
+  <div class="ovl withtabs" id="o-comp"></div>
+  <div class="ovl withtabs" id="o-ver"></div>
+  <div class="ovl full" id="o-trim"></div>
+  <div class="ovl full" id="o-pre"></div>
+  <div class="ovl full" id="o-first"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="dim" id="dim"></div>
+  <div class="bsh" id="sheet"></div>
+  <div id="toast"></div>
+  <div id="grain"></div>
+  <div class="copy">© Setu</div>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body></html>
