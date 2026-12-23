@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /confirm/
+Disallow: /register/
 
 Sitemap: https://setubro.com/sitemap.xml
