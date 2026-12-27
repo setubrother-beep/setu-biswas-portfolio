@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zappy Radio — Live from Dhaka</title><meta name="description" content="Zappy Radio: world facts, famous places and good music, live from Dhaka, 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:radial-gradient(1000px 700px at 50% 30%,#070D22,#050B1D);color:#AEB9D6;min-height:100vh}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:1254px;margin:auto;padding:22px}
+nav img{height:52px}.pill{background:#D61C36;color:#fff;font-weight:900;padding:8px 16px;border-radius:999px;font-size:14px;letter-spacing:1px}
+main{max-width:1254px;margin:auto;padding:10px 22px 90px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.eyebrow{color:#7FB3E8;font-weight:900;letter-spacing:3px;font-size:14px}
+h1{color:#fff;font-size:72px;line-height:1.02;margin:14px 0;font-weight:900}
+p{font-size:20px;line-height:1.5}
+.emblem{width:100%;max-width:478px;border-radius:50%;display:block;margin:auto;box-shadow:0 30px 80px #0009}
+.controls{display:flex;align-items:center;gap:22px;margin:28px 0}
+#play{width:96px;height:96px;border-radius:50%;border:0;background:#FDA602;color:#000;font-size:34px;cursor:pointer;box-shadow:0 0 0 14px #FDA60222}
+.bars{display:flex;gap:3px;align-items:center;height:44px}.bars i{width:5px;background:#3B89D3;border-radius:3px;height:10px}
+.playing .bars i{animation:b 0.9s ease-in-out infinite alternate}.bars i:nth-child(4n){background:#FDA602}
+@keyframes b{from{height:8px}to{height:40px}}
+.card{background:#0C1431;border:1px solid #1B2547;border-radius:16px;padding:20px;display:flex;gap:30px}
+.card b{color:#fff;font-size:20px}.card small{color:#8F9BB4;letter-spacing:2px;font-weight:900}
+input[type=range]{accent-color:#FDA602;width:180px}
+footer{text-align:center;padding:24px;color:#8F9BB4}
+@media(max-width:800px){main{grid-template-columns:1fr;text-align:center}h1{font-size:40px}.controls{justify-content:center}.emblem{max-width:260px}.card{justify-content:center}}
+</style></head><body>
+<nav><img src="logo.png" alt="Zappy Radio"><span class="pill">● ON AIR</span></nav>
+<main><section>
+<div class="eyebrow">LIVE FROM DHAKA</div><h1>Zappy Radio</h1>
+<p>Famous places, big ideas and good music, one topic at a time. Broadcasting 24/7 from Dhaka.</p>
+<div class="controls" id="ctl"><button id="play" aria-label="Play">▶</button>
+<div class="bars" id="bars"></div></div>
+<div class="card"><div><small>NOW PLAYING</small><br><b id="now">Zappy Radio — live stream</b></div>
+<div><small>VOLUME</small><br><input type="range" id="vol" min="0" max="100" value="70"></div></div>
+</section><section><img class="emblem" src="emblem.png" alt="Zappy Radio presenter"></section></main>
+<footer>Zappy Radio · World facts, famous places, good music · © Setu</footer>
+<audio id="au" preload="none" src="https://stream.dreamonair.it/zappy-radio.mp3"></audio>
+<script>const au=document.getElementById('au'),btn=document.getElementById('play'),ctl=document.getElementById('ctl');
+for(let i=0;i<28;i++){const e=document.createElement('i');e.style.animationDelay=(i*0.07)+'s';document.getElementById('bars').appendChild(e)}
+au.volume=.7;document.getElementById('vol').oninput=e=>au.volume=e.target.value/100;
+btn.onclick=()=>{if(au.paused){au.load();au.play()}else au.pause()};
+au.onplay=()=>{btn.textContent='❚❚';ctl.classList.add('playing')};
+au.onpause=()=>{btn.textContent='▶';ctl.classList.remove('playing')};</script></body></html>
