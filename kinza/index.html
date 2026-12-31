@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinza by SetuBro: coming soon</title>
+<meta name="description" content="Kinza is a native Mac studio for full quality recording, mixing on a live 3D stage, building the room and finishing the master. Coming soon, with Auto Master in the next update.">
+<meta name="author" content="Setu">
+<meta name="copyright" content="© 2026 Setu. All rights reserved.">
+<meta property="og:title" content="Kinza by SetuBro: coming soon">
+<meta property="og:description" content="Record, place every sound on a 3D stage and master in one Mac app. Coming soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Kinza page: design pass */
+body.kinza{--teal:#7cd9e7;--rose:#ef8fb1}
+.hero{padding-bottom:0;background:radial-gradient(900px 520px at 50% -6%,#3a1238 0%,#140c22 48%,var(--bg) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 18% 30%,rgba(124,217,231,.10),transparent 70%),radial-gradient(600px 320px at 85% 22%,rgba(239,143,177,.12),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{background:linear-gradient(180deg,#fff 30%,#d9d3ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soon{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 16px;border-radius:999px;margin-top:20px;color:#fff;background:linear-gradient(#140c22,#140c22) padding-box,linear-gradient(90deg,var(--rose),var(--teal)) border-box;border:1px solid transparent}
+.soon i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.film{position:relative;width:min(1120px,94%);margin:52px auto 0;border-radius:16px 16px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 -30px 140px rgba(232,71,154,.22),0 0 0 1px rgba(0,0,0,.5);background:#000;aspect-ratio:16/9}
+.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(8,9,15,0) 40%,rgba(8,9,15,.55));cursor:pointer;color:#fff}
+.film .play span{display:flex;align-items:center;gap:14px;font:600 16px Inter,sans-serif;padding:14px 26px 14px 16px;border-radius:999px;background:rgba(10,10,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);transition:transform .2s}
+.film .play:hover span{transform:scale(1.04)}
+.film .play b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--acc2),var(--acc))}
+.film .play b::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.film .len{position:absolute;right:14px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);padding:2px 9px;border-radius:999px}
+.film.on .play,.film.on img,.film.on .len{display:none}
+
+.txt .tag{color:var(--teal)}
+.txt li::before{border-color:var(--rose)}
+.shot{border-radius:16px}
+
+/* Auto Master band */
+.am{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 15% 0%,rgba(124,217,231,.13),transparent 65%),radial-gradient(900px 500px at 90% 10%,rgba(239,143,177,.15),transparent 60%),#0b0c14;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.am .head{max-width:820px;margin:0 auto 40px;text-align:center}
+.am .head h2{font-size:clamp(40px,6.4vw,80px);letter-spacing:-.035em;background:linear-gradient(180deg,#fff 35%,#cfe9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.am .head .one{font-family:"Inter Tight";font-weight:700;font-size:clamp(20px,2.4vw,28px);color:#fff;margin-top:12px}
+.am .soon{margin:0 0 18px}
+.am .pic{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(124,217,231,.28);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(124,217,231,.10);cursor:zoom-in;padding:0;background:#0a0c10;display:block;width:100%}
+.am .pic img{width:100%}
+.am .note{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.flow{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:f}
+.flow li{counter-increment:f;padding:24px 22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:14px;font-weight:700;color:#0b0c14;background:linear-gradient(180deg,#a9ecf4,var(--teal))}
+.flow h3{font-size:19px;font-weight:700}
+.flow p{color:rgba(255,255,255,.7);font-size:15px;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.panel{padding:28px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.panel h3{font-size:22px;font-weight:800}
+.panel>p{color:var(--mute);margin-top:6px;font-size:15px}
+.dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.dest div{padding:16px 16px 14px;border-radius:12px;background:#0f141b;border:1px solid rgba(124,217,231,.22)}
+.dest b{display:block;font-family:"Inter Tight";font-size:28px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.dest b small{font-size:14px;font-weight:600;color:var(--teal);margin-left:6px;letter-spacing:0}
+.dest span{font-size:14px;color:var(--mute)}
+.style{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.style div{padding:16px;border-radius:12px;background:#17121b;border:1px solid rgba(239,143,177,.22)}
+.style b{font-family:"Inter Tight";font-size:19px;color:#fff}
+.style span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.keep{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin-top:34px;color:#e8e6f0;font-weight:500}
+.keep span{display:flex;align-items:center;gap:9px}
+.keep span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+
+.price .amt{font-size:54px}
+.price .soon{margin:18px 0 0}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow,.dest,.style{grid-template-columns:minmax(0,1fr)}.film{width:100%;border-radius:10px 10px 0 0}.panel{padding:22px}.film .play span{font-size:15px;padding:10px 20px 10px 12px}}
+</style>
+</head>
+<body class="kinza">
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../">SETUBRO</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#auto-master">Auto Master</a>
+      <a href="#specs">Specs</a>
+      <a href="#faq">FAQ</a>
+      <a href="../ethan/">Ethan</a>
+    </div>
+    <a class="btn ghost sm" href="../ethan/">See Ethan</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/kinza-logo.webp" alt="kinza" width="1200" height="473">
+    <div class="soon"><i></i>Coming soon to Mac</div>
+    <h1>Put every sound in the room.</h1>
+    <p class="sub">Record at full quality, place each voice and instrument on a live 3D stage, shape the room around them and finish the master, all in one light Mac app.</p>
+    <div class="cta">
+      <a class="btn main" href="#film">▶ Watch the film</a>
+      <a class="btn ghost" href="#features">Take the tour</a>
+    </div>
+    <p class="under">Coming soon · news first on setubro.com</p>
+  </div>
+  <div class="film" id="film">
+    <img src="assets/kinza-film-poster.webp" alt="Kinza Auto Master film" width="1920" height="1080" fetchpriority="high">
+    <button class="play" aria-label="Play the Kinza film"><span><b></b>Watch the film</span></button>
+    <span class="len">0:37</span>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>4 screens</b><span>Arrange, Mix, Room, Master</span></div>
+    <div class="fact"><b>3D stage</b><span>see where every sound sits</span></div>
+    <div class="fact"><b>31 MB</b><span>small download, native app</span></div>
+    <div class="fact"><b>Soon</b><span>on setubro.com</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>From the first take to the finished master.</h2>
+      <p>Four screens in one window. The stage follows you through all of them, so you always know where each sound lives.</p>
+    </div>
+
+    <div class="row reveal">
+      <button class="shot" data-zoom="Kinza · Arrange"><img src="assets/kinza-arrange.webp" alt="Kinza Arrange screen: the stage from above and in 3D over coloured tracks" width="1920" height="1080" loading="lazy"></button>
+      <div class="txt">
+        <span class="tag">Arrange</span>
+        <h3>Record at full quality, with the stage in sight.</h3>
+        <p>The top-down and 3D stage sit right above your timeline. Every coloured track shows as a point on the stage.</p>
+        <ul>
+          <li>Bar and beat ruler with grid and snap</li>
+          <li>Drag a track's edge to resize it</li>
+          <li>Option-Command and scroll to zoom</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip reveal">
+      <button class="shot" data-zoom="Kinza · Mix"><img src="assets/kinza-mix.webp" alt="Kinza Mix screen with channel strips under the stage" width="1920" height="1080" loading="lazy"></button>
+      <div class="txt">
+        <span class="tag">Mix</span>
+        <h3>Mix while you watch the stage.</h3>
+        <p>Channel strips with EQ, faders and meters sit right under the stage, with a control room section for your monitors.</p>
+        <ul>
+          <li>Every strip colour-matched to its track</li>
+          <li>The stage stays in view above the strips</li>
+          <li>Control room level on its own big knob</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <button class="shot" data-zoom="Kinza · Room"><img src="assets/kinza-room.webp" alt="Kinza Room screen: a 3D acoustic room with sources and a room console" width="1920" height="1080" loading="lazy"></button>
+      <div class="txt">
+        <span class="tag">Room</span>
+        <h3>Build the room around your sound.</h3>
+        <p>Every source sits inside a 3D acoustic room. Shape the room and set where each source sits in the space.</p>
+        <ul>
+          <li>A full 3D acoustic room around your sources</li>
+          <li>Room size and acoustics you can shape</li>
+          <li>Position and controls for the selected source</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip reveal">
+      <button class="shot" data-zoom="Kinza · Master"><img src="assets/kinza-master.webp" alt="Kinza Master screen with mastering chain and output meters" width="1920" height="1080" loading="lazy"></button>
+      <div class="txt">
+        <span class="tag">Master</span>
+        <h3>Finish the master in the same app.</h3>
+        <p>No export and re-import. The Master screen sits right beside your mix, with a loudness meter so your song is ready to release.</p>
+        <ul>
+          <li>Loudness meter in LUFS</li>
+          <li>Output meters on the master</li>
+          <li>Export your master from the same screen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="am" id="auto-master">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="soon"><i></i>Coming in the next update</div>
+      <h2>Auto Master</h2>
+      <p class="one">One click. Kinza listens. You decide.</p>
+      <p>Kinza listens to your mix and sets the EQ, compressor, width and limiter on the Master page for where your song is going. Every change is marked, and one click takes it all back.</p>
+    </div>
+    <button class="pic reveal" data-zoom="Auto Master · design preview"><img src="assets/kinza-auto-master.webp" alt="Auto Master sheet over the Kinza Master page, with destination, style, mix analysis and the settings Kinza made" width="1920" height="1080" loading="lazy"></button>
+    <p class="note">Design preview. Numbers are samples.</p>
+
+    <ol class="flow reveal">
+      <li><h3>One click</h3><p>Press Auto Master in the top bar. Kinza listens to the loudest part of your song.</p></li>
+      <li><h3>Kinza listens</h3><p>Loudness, true peak, tonal balance, width and low end, all measured.</p></li>
+      <li><h3>You choose</h3><p>Pick where it's going, a style and how hard to push it.</p></li>
+      <li><h3>Hear it, then keep it</h3><p>Compare before and after at the same loudness, then apply to the master.</p></li>
+    </ol>
+
+    <div class="two reveal">
+      <div class="panel">
+        <h3>Ready for where it's going</h3>
+        <p>Each destination has its own loudness target, with true peak kept under −1 dBTP.</p>
+        <div class="dest">
+          <div><b>−14<small>LUFS</small></b><span>Spotify</span></div>
+          <div><b>−16<small>LUFS</small></b><span>Apple Music</span></div>
+          <div><b>−14<small>LUFS</small></b><span>YouTube</span></div>
+          <div><b>−9<small>LUFS</small></b><span>Club</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Four styles, your call</h3>
+        <p>Choose the feel. Kinza shapes the chain to match.</p>
+        <div class="style">
+          <div><b>Clean</b><span>Light EQ, gentle compression, open transients</span></div>
+          <div><b>Warm</b><span>Fuller low mids, smooth top, a touch of tape</span></div>
+          <div><b>Punch</b><span>Faster compression, kick and snare up front</span></div>
+          <div><b>Open</b><span>Presence and air, a little wider</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keep reveal"><span>A/B at matched loudness</span><span>Every change marked</span><span>Undo All in one click</span><span>Your own knob moves stay yours</span></div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="head" style="margin-bottom:26px"><h2>Specs</h2></div>
+      <dl class="specs">
+        <div class="spec"><dt>System</dt><dd>macOS 12 Monterey or later</dd></div>
+        <div class="spec"><dt>Mac</dt><dd>Intel</dd></div>
+        <div class="spec"><dt>Screens</dt><dd>Arrange, Mix, 3D Room and Master</dd></div>
+        <div class="spec"><dt>Audio</dt><dd>Works with any audio interface your Mac recognises</dd></div>
+        <div class="spec"><dt>Download</dt><dd>31 MB disk image</dd></div>
+        <div class="spec"><dt>Next update</dt><dd>Auto Master</dd></div>
+      </dl>
+    </div>
+
+    <div class="price reveal" id="buy">
+      <img class="mark" src="assets/kinza-logo.webp" alt="kinza" width="1200" height="473" loading="lazy">
+      <div class="amt">Coming soon</div>
+      <ul>
+        <li>Arrange, Mix, 3D Room and Master</li>
+        <li>Native Mac app, 31 MB</li>
+        <li>Auto Master in the next update</li>
+        <li>News first on setubro.com</li>
+      </ul>
+      <a class="btn main" href="../ethan/">Ethan is out now · $79</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><h2>Questions</h2></div>
+    <div class="faq reveal">
+      <details><summary>When is Kinza out?</summary><p>Soon. The date goes up on setubro.com first.</p></details>
+      <details><summary>When does Auto Master arrive?</summary><p>Auto Master comes in the next update after Kinza's release.</p></details>
+      <details><summary>Which Macs does Kinza run on?</summary><p>Kinza runs on macOS 12 Monterey and later, on Intel Macs.</p></details>
+      <details><summary>Kinza or Ethan: which one is for me?</summary><p>Pick Kinza if you want a light app built around the 3D stage, with mastering in the same window. Pick Ethan if you want a bigger studio with twelve plugins that also work in your other music apps.</p></details>
+      <details><summary>Will my audio interface work?</summary><p>Kinza uses the Mac's own audio system, so any interface your Mac recognises shows up in Kinza's audio settings.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <a class="also reveal" href="../ethan/">
+      <div>
+        <img class="logo" src="assets/ethan-logo.webp" alt="Ethan" width="1200" height="511" loading="lazy">
+        <p>Out now from SetuBro: Ethan 4.6, a full studio with twelve plugins in AU and VST3 and a 3D room. $79.</p>
+        <span class="go">See Ethan →</span>
+      </div>
+      <img class="shot2" src="assets/ethan-room.webp" alt="Ethan Room screen" width="2000" height="1078" loading="lazy">
+    </a>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <img class="logo" src="assets/kinza-logo.webp" alt="kinza" width="1200" height="473" loading="lazy">
+    <h2>Hear your music from inside the room.</h2>
+    <div class="cta"><a class="btn ghost" href="#film">▶ Watch the film</a></div>
+    <p class="under">Kinza is coming soon · setubro.com</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Setu. All rights reserved. Ethan and Kinza are SetuBro apps.</span>
+    <span><a href="../">setubro.com</a> · <a href="../ethan/">Ethan</a></span>
+  </div>
+</footer>
+
+<span class="credit">© Setu</span>
+
+<dialog id="lb" aria-label="Full size picture"><button class="x" aria-label="Close">×</button><figure style="margin:0"><img src="" alt=""><figcaption></figcaption></figure></dialog>
+<script>
+{
+  const f = document.getElementById('film');
+  const start = () => {
+    if (f.classList.contains('on')) return;
+    const v = document.createElement('video');
+    v.src = 'assets/kinza-auto-master-film.mp4';
+    v.controls = true; v.playsInline = true; v.preload = 'auto';
+    v.poster = 'assets/kinza-film-poster.webp';
+    f.appendChild(v); f.classList.add('on');
+    v.play().catch(() => {});
+  };
+  f.querySelector('.play').addEventListener('click', start);
+  for (const a of document.querySelectorAll('a[href="#film"]')) a.addEventListener('click', () => setTimeout(start, 350));
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>
