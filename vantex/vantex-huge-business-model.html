@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>VANTEX Huge Business Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f6; --surface:#ffffff; --surface2:#e9efef; --ink:#10262e; --muted:#52666e;
+  --teal:#0a3d4f; --teal2:#0e556e; --accent:#c98a2d; --accent-ink:#8a5c14;
+  --line:#d5dede; --good:#146c4a; --warn:#9a5b12; --bad:#a63a2e;
+  --hero-bg:#072c3a; --hero-ink:#f2f7f7; --hero-muted:#b9cdd3;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#08161c; --surface:#0e242e; --surface2:#12303d; --ink:#e8f1f2; --muted:#a7bcc2;
+    --teal:#7fc3d8; --teal2:#9fd2e2; --accent:#e0a94e; --accent-ink:#e8bd74; --line:#22434f;
+    --good:#5fc493; --warn:#e0aa5e; --bad:#e08a7d; --hero-bg:#051e28; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Archivo,Manrope,sans-serif;line-height:1.12;margin:0}
+a{color:var(--teal2)}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 10px}
+h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:1.06rem;max-width:46rem;margin:14px 0 0}
+.src{font-size:.78rem;color:var(--muted)}
+.src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.assump{color:var(--warn);border-color:var(--warn)}
+.tag.cited{color:var(--good);border-color:var(--good)}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:64px 0 0;overflow:hidden}
+.hero .brand{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.18em;font-size:.95rem}
+.hero .brand span{color:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:900;letter-spacing:-.02em;margin:26px 0 0;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{color:var(--hero-muted);font-size:clamp(1.02rem,2.6vw,1.25rem);max-width:44rem;margin:20px 0 0}
+.hero .thesis{margin:30px 0 0;padding:20px 22px;border:1px solid #1d4b5e;border-radius:16px;background:rgba(255,255,255,.04);max-width:52rem}
+.hero .thesis strong{color:#fff}
+.hero .thesis p{margin:0;color:var(--hero-muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1d4b5e;margin-top:44px;border-top:1px solid #1d4b5e}
+.stat{background:var(--hero-bg);padding:22px 20px}
+.stat b{font-family:Archivo,sans-serif;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;display:block;color:#fff}
+.stat span{color:var(--hero-muted);font-size:.88rem;display:block;margin-top:4px}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(max-width:720px){nav.toc{position:static}}
+nav.toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+nav.toc a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;
+  color:var(--muted);text-decoration:none;font-weight:700;font-size:.92rem}
+nav.toc a:hover{background:var(--surface2);color:var(--ink)}
+
+/* generic cards */
+.grid{display:grid;gap:16px;margin-top:30px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:1.15rem;font-weight:800}
+.card p{color:var(--muted);margin:10px 0 0}
+.card .big{font-family:Archivo,sans-serif;font-size:2rem;font-weight:800;color:var(--teal)}
+ul.tight{margin:12px 0 0;padding-left:1.15rem;color:var(--muted)}
+ul.tight li{margin:6px 0}
+ul.tight strong{color:var(--ink)}
+
+/* waves */
+.wave{position:relative}
+.wave .num{font-family:Archivo,sans-serif;font-weight:900;font-size:3rem;color:var(--surface2);line-height:1}
+.wave .when{font-weight:800;color:var(--accent-ink);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.wave h3{margin-top:6px}
+.gate{margin-top:16px;padding:12px 14px;background:var(--surface2);border-radius:12px;font-size:.92rem}
+.gate b{color:var(--ink)}
+
+/* units */
+.unit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.unit-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem}
+.unit-tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.unit-tabs button[aria-selected="true"]{color:#06222e}}
+.unit-panel{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.unit-panel h3{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:800}
+.unit-cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px;margin-top:20px}
+@media(max-width:860px){.unit-cols{grid-template-columns:1fr}}
+.unit-cols h4{margin:0 0 8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.unit-cols p,.unit-cols li{color:var(--muted)}
+.unit-cols p{margin:0}
+.margin-chip{display:inline-block;margin-top:14px;background:var(--surface2);border-radius:12px;padding:10px 14px;font-weight:700}
+.margin-chip b{color:var(--teal)}
+
+/* flywheel */
+.fly{background:var(--hero-bg);color:var(--hero-ink)}
+.fly h2{color:#fff}.fly .lede{color:var(--hero-muted)}
+.fly-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+@media(max-width:860px){.fly-flow{grid-template-columns:1fr}}
+.fly-step{border:1px solid #1d4b5e;border-radius:16px;padding:20px;background:rgba(255,255,255,.04)}
+.fly-step b{color:#fff;font-family:Archivo,sans-serif}
+.fly-step p{color:var(--hero-muted);margin:8px 0 0;font-size:.95rem}
+.fly-step .arrow{color:var(--accent);font-weight:900}
+.fly-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.fly-rules{grid-template-columns:1fr}}
+
+/* scenario */
+.bars{margin-top:26px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 92px;gap:12px;align-items:center;font-size:.92rem}
+@media(max-width:560px){.bar-row{grid-template-columns:118px 1fr 76px;font-size:.84rem}}
+.bar-track{background:var(--surface2);border-radius:8px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--teal2);border-radius:8px}
+.bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+.calc{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.calc label{display:block;font-weight:700;margin-top:18px}
+.calc label:first-child{margin-top:0}
+.calc output{color:var(--teal);font-weight:800}
+.calc input[type=range]{width:100%;min-height:40px;accent-color:var(--teal2)}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:560px){.calc-out{grid-template-columns:1fr}}
+.calc-out div{background:var(--surface2);border-radius:14px;padding:18px}
+.calc-out b{font-family:Archivo,sans-serif;font-size:1.7rem;display:block;color:var(--teal)}
+.calc-out span{color:var(--muted);font-size:.9rem}
+
+/* roadmap */
+.road{margin-top:32px;display:grid;gap:0}
+.road-item{display:grid;grid-template-columns:130px 1fr;gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.road-item:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:560px){.road-item{grid-template-columns:1fr;gap:8px}}
+.road-item .yr{font-family:Archivo,sans-serif;font-weight:900;font-size:1.25rem;color:var(--teal)}
+.road-item h3{font-size:1.1rem}
+.road-item p{color:var(--muted);margin:8px 0 0;max-width:48rem}
+
+/* tables */
+.tbl-wrap{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:14px 18px;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:none;background:var(--surface2);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td{color:var(--muted)} td strong{color:var(--ink)}
+@media(max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:8px 0}
+  td{border-top:none;padding:6px 18px}
+}
+
+.note{margin-top:22px;padding:18px 20px;border:1px solid var(--warn);border-radius:16px;color:var(--muted)}
+.note strong{color:var(--ink)}
+footer{padding:44px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer h3{color:var(--ink);font-size:1rem;margin-bottom:12px}
+.sources{columns:2;column-gap:36px}
+@media(max-width:720px){.sources{columns:1}}
+.sources p{margin:0 0 12px;break-inside:avoid}
+.sources a{word-break:break-all}
+.credit{margin-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">VANTEX <span>HOLDINGS</span></div>
+    <h1>One platform. Nine doors. <em>Built to compound.</em></h1>
+    <p class="sub">The huge profitable business model for VANTEX Holdings, Dhanmondi, Dhaka — researched against worldwide conglomerates and Bangladesh market evidence, then sequenced so cash comes before capex.</p>
+    <div class="thesis">
+      <p><strong>Do not launch nine heavy businesses at once.</strong> Build one B2B operating platform with nine monetisation doors: a decentralised holding company, shared services, and a single corporate client graph. The same Bangladeshi corporate, factory, hospital, university, developer or importer can buy fit-out → solar → logistics → fleet → staff healthcare → training → events → marketing → leather gifting. That cross-sell, on recurring contracts, is the flywheel.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="stats">
+      <div class="stat"><b>9</b><span>business units, one client graph</span></div>
+      <div class="stat"><b>৳420 cr</b><span>Year-5 stretch net revenue — illustrative assumption, not a forecast</span></div>
+      <div class="stat"><b>৳50–76 cr</b><span>EBITDA at 12–18% blended margin, if mix &amp; collections targets are met</span></div>
+      <div class="stat"><b>≥50%</b><span>recurring / prepaid revenue target by Year 5</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#macro">Bangladesh reality</a><a href="#global">Global lessons</a><a href="#sequence">The sequence</a>
+    <a href="#units">9 units</a><a href="#flywheel">Flywheel</a><a href="#scenario">Year-5 scenario</a>
+    <a href="#structure">Structure</a><a href="#roadmap">5-year roadmap</a><a href="#governance">Governance</a>
+    <a href="#risks">Risks &amp; KPIs</a><a href="#unknowns">Open questions</a>
+  </div>
+</nav>
+
+<section id="macro">
+  <div class="wrap">
+    <p class="kicker">Start with reality</p>
+    <h2>Bangladesh macro argues for prepaid, low-leverage, collections-obsessed</h2>
+    <p class="lede">The model is designed for the economy that exists, not the brochure version. Weak growth and high inflation mean pricing clauses, short receivables and customer advances — not bank debt — fund the growth.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="big">3.2–3.4%</div>
+        <h3>FY27 growth forecasts</h3>
+        <p>IMF projects 3.2% and World Bank 3.4% for FY2027, against a 6.5% government target. Provisional FY2026 growth was reported at 4.14% vs 3.49% in FY2025.</p>
+        <p class="src"><a href="https://www.thedailystar.net/opinion/views/macro-mirror/news/we-must-turn-economic-stabilisation-recovery-2027-4374056">thedailystar.net</a> · <a href="https://en.prothomalo.com/business/local/gtiqn8o3y4">en.prothomalo.com</a></p>
+      </div>
+      <div class="card">
+        <div class="big">10.9%</div>
+        <h3>IMF inflation view, FY27</h3>
+        <p>At that inflation, long fixed-price contracts without escalation destroy margin. Every VANTEX quote carries inflation/FX clauses and milestone billing.</p>
+        <p class="src"><a href="https://bdnews24.com/economy/slhd1gjjy9">bdnews24.com</a></p>
+      </div>
+      <div class="card">
+        <div class="big">Dhanmondi</div>
+        <h3>HQ as trust office, not warehouse</h3>
+        <p>Dhanmondi suits consultancy, education, events sales, healthcare referrals and premium interior clients. Heavy operations — warehouse, workshop, leather, solar staging — belong in lower-cost industrial/logistics zones (assumption: Gazipur / Savar / Keraniganj / Chattogram corridor).</p>
+      </div>
+    </div>
+    <div class="note"><strong>Funding rule:</strong> private investment and industry are soft and banking stress is cited by economists in Dec 2026 reporting — so growth is funded from customer advances, supplier terms, retained earnings and selective equity/JVs, not cheap bank debt. <span class="src"><a href="https://www.thedailystar.net/business/economy/news/domestic-weaknesses-slow-recovery-despite-external-gains-experts-4354396">thedailystar.net</a></span></div>
+  </div>
+</section>
+
+<section id="global" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">Researched worldwide</p>
+    <h2>What the world's great holding companies actually do</h2>
+    <p class="lede">Berkshire, Tata, Constellation, Danaher and Informa compound the same way: recurring/prepaid cash + decentralised operators + disciplined capital allocation + a shared operating system. VANTEX copies the mechanics at Bangladesh scale — it cannot copy Berkshire's float or Tata's century of trust on day one.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Benchmark</th><th>Mechanic VANTEX copies</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Berkshire Hathaway</strong></td><td>Decentralised wholly-owned operators; HQ only allocates capital; permanent holding</td><td>Insurance float ~$176bn at end-2025; FY25 revenue ~$371.4bn; 60+ operating businesses. <span class="src"><a href="https://corpdigest.com/blog/berkshire-hathaway-business-model">corpdigest.com</a></span></td></tr>
+          <tr><td><strong>Tata Group / Tata Sons</strong></td><td>Principal investment holding company owns brand + stakes; operating companies run themselves; dividends fund new bets</td><td>Group revenue $185bn in FY26, 26 listed companies, 1m+ employees, 100+ countries. <span class="src"><a href="https://www.tata.com/content/dam/tata/pdf/fy26/Tata-Sons-Annual-Report-FY26v1.pdf">tata.com</a></span></td></tr>
+          <tr><td><strong>Constellation Software</strong></td><td>Buy/hold recurring-revenue niches; operator autonomy; strict return hurdles</td><td>~70% recurring revenue; acquisition hurdles typically 20–30% IRR. <span class="src"><a href="https://www.tradingview.com/news/gurufocus:5ce77271d094b:0-constellation-s-vertical-roll-up-still-worth-the-price/">tradingview.com</a></span></td></tr>
+          <tr><td><strong>Danaher</strong></td><td>One operating system applied to every unit; consumables/service attach</td><td>~81.9% recurring revenue, 58.5% gross margin (secondary analysis). <span class="src"><a href="https://synthosresearch.com/DHR">synthosresearch.com</a></span></td></tr>
+          <tr><td><strong>Informa (B2B events)</strong></td><td>Own the calendar/community, not the venue; exhibitors prepay; sponsorship + data attach</td><td>B2B exhibitions market $30bn+ → $40bn by 2030 (~5% CAGR); Informa 2024 revenue £3,553m, ~28.0% adjusted operating margin. <span class="src"><a href="https://www.fitchratings.com/research/corporate-finance/fitch-affirms-informa-at-bbb-outlook-stable-04-07-2025">fitchratings.com</a></span></td></tr>
+          <tr><td><strong>ACI / Beximco (Bangladesh)</strong></td><td>Local proof diversified groups work via subsidiaries + JVs + distribution — and a warning on governance/leverage concentration</td><td>ACI: 17 subsidiaries, consolidated revenue Tk13,790 crore FY2024-25. Beximco claims group revenue &gt;$2bn, 4 listed + 17 private companies. <span class="src"><a href="https://www.tbsnews.net/supplement/aci-group-building-impact-across-bangladeshs-economy-1480856">tbsnews.net</a> · <a href="https://beximco.com/">beximco.com</a></span></td></tr>
+          <tr><td><strong>B2B platforms</strong></td><td>Take-rate discipline — GMV is not revenue</td><td>B2B goods take-rates typically 3–8%; services/managed 15–25% (benchmark compilation). <span class="src"><a href="https://www.lucabarberis.com/operator-atlas/marketplace/gross-take-rate-trend/">lucabarberis.com</a></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Margin reality check:</strong> US public-company benchmarks (Damodaran Jan-2026 data via secondary summary) put business &amp; consumer services at 33.38% gross / 7.03% net, engineering &amp; construction 15.46% / 5.94%, healthcare support 12.08% / 1.25%, transportation 24.10% / 8.23%, apparel 56.88% / 3.85%. A separate compilation puts management consulting at 55–75% gross / 15–25% net and marketing agencies 50–65% / 10–18%. These disagree because definitions and samples differ — VANTEX must track its own job-level gross margin from day one and never budget on brochure margins. <span class="src"><a href="https://www.abilenesbdc.org/post/profit-margins-by-industry-1">abilenesbdc.org</a> · <a href="https://getholdings.com/resources/blog/profit-margins-by-industry-benchmarks">getholdings.com</a></span></div>
+  </div>
+</section>
+
+<section id="sequence">
+  <div class="wrap">
+    <p class="kicker">Asset-light first</p>
+    <h2>The sequence: cash engines, project engines, recurring engines</h2>
+    <div class="grid g3">
+      <div class="card wave">
+        <div class="num">01</div>
+        <div class="when">Year 0–1 · Cash engines</div>
+        <h3>Consultancy + Events + Education</h3>
+        <p>Business Development/Marketing Consultancy, Corporate Networking &amp; Events, Education Consultancy. Low capex, prepaid retainers, tickets and sponsorship — and critically, they <strong>generate the client pipeline for every other unit</strong>.</p>
+        <div class="gate"><b>Gate:</b> ≥30 paying corporate accounts, positive operating cash flow in at least 2 units, DSO &lt;45 days (targets, assumption).</div>
+      </div>
+      <div class="card wave">
+        <div class="num">02</div>
+        <div class="when">Year 1–2 · Project engines</div>
+        <h3>Interior + Energy + Logistics</h3>
+        <p>Interior turnkey, rooftop solar EPC + O&amp;M, Trading &amp; Logistics as agency/3PL orchestrator — no inventory, no fleet ownership initially. Large tickets, controlled by milestone payments.</p>
+        <div class="gate"><b>Gate:</b> recurring/prepaid ≥30% of net revenue; no unit &gt;40% of group gross profit.</div>
+      </div>
+      <div class="card wave">
+        <div class="num">03</div>
+        <div class="when">Year 2–5 · Recurring / asset engines</div>
+        <h3>Healthcare + Auto/EV + Leather</h3>
+        <p>Corporate wellness and diagnostics partnerships before clinics — not a hospital first. Fleet services, charging and financing referral — not an inventory-heavy dealership. Leather B2B private-label/export agency and corporate gifting first; factory only with confirmed orders and compliance.</p>
+        <div class="gate"><b>Gate:</b> unit ROIC above cost of capital for 4 consecutive quarters before capex scale-up.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="units" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">Nine monetisation doors</p>
+    <h2>Each unit: market, margin, revenue streams, pricing</h2>
+    <p class="lede">Market figures are cited with their conflicts shown. Every VANTEX price band and margin target not directly cited is a labelled assumption to validate with customers, suppliers and licences before capital is committed.</p>
+    <div class="unit-tabs" id="unitTabs" role="tablist" aria-label="Business units"></div>
+    <div class="unit-panel" id="unitPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="flywheel" class="fly">
+  <div class="wrap">
+    <p class="kicker">The flywheel</p>
+    <h2>One relationship, nine ways to get paid — again every year</h2>
+    <p class="lede">Design rule (assumption/target): by Year 3, ≥40% of net revenue recurring or prepaid; by Year 5, ≥50%. Retainers, memberships, AMC/O&amp;M, service plans, logistics contracts, training cohorts, wellness panels.</p>
+    <div class="fly-flow">
+      <div class="fly-step"><span class="arrow">01 →</span><br><b>Events &amp; Networking</b><p>Trust + leads, prepaid. Qualified corporate accounts land in ONE CRM.</p></div>
+      <div class="fly-step"><span class="arrow">02 →</span><br><b>BD Consultancy diagnoses growth</b><p>Then sells in: Interior for the new office, Energy for the roof, Education/Skills to hire and train staff.</p></div>
+      <div class="fly-step"><span class="arrow">03 →</span><br><b>Attach the operations</b><p>Trading/Logistics moves their goods; Auto/EV runs the fleet and charging; Healthcare covers the staff; Leather supplies gifting, uniforms, footwear and export orders.</p></div>
+    </div>
+    <div class="fly-rules">
+      <div class="fly-step"><b>One account owner</b><p>Per corporate client. Unit specialists sell in; an internal referral fee (assumption: 5–10% of gross profit, paid on collection) makes cross-sell incentivised, not begged.</p></div>
+      <div class="fly-step"><b>VANTEX Corporate Membership</b><p>Annual tiered membership (assumption pricing) bundling event access, BD clinic hours, interior/energy audits, healthcare screening credits, training seats and a logistics rate card. Project buyers become subscribers.</p></div>
+      <div class="fly-step"><b>Every project gets a contract</b><p>Interior → 12-month AMC. Solar EPC → 5–10yr O&amp;M. Vehicle → service + charging plan. Diagnostics → annual corporate panel. Training → employer cohort renewal. Event → next-year booth rebooked at the event (the Informa mechanic).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="scenario">
+  <div class="wrap">
+    <p class="kicker">Illustrative scale</p>
+    <h2>Year-5 stretch case: ৳420 crore net revenue</h2>
+    <p class="lede">Net revenue excludes pass-through trading/logistics billings. This is an assumption build-up, not a forecast or guarantee — try the downside yourself with the sliders.</p>
+    <div class="bars" id="bars"></div>
+    <div class="calc">
+      <label for="attain">Revenue attainment vs stretch case: <output id="attainOut">100%</output></label>
+      <input type="range" id="attain" min="25" max="100" step="5" value="100">
+      <label for="margin">Blended EBITDA margin: <output id="marginOut">15%</output></label>
+      <input type="range" id="margin" min="4" max="20" step="1" value="15">
+      <div class="calc-out">
+        <div><b id="revOut">৳420 cr</b><span>Net revenue (ex pass-through)</span></div>
+        <div><b id="ebitdaOut">৳63 cr</b><span>EBITDA at the chosen margin</span></div>
+      </div>
+      <p class="src" style="margin-top:16px">Reference points from the research: stretch case ৳420 cr at 12–18% EBITDA = ৳50–76 cr. Downside at half the revenue and 6–10% margin = ৳13–21 cr — equally plausible in the current macro. A collections/FX shock can erase profit entirely. Capital required, headcount and payback cannot be estimated responsibly without VANTEX's current assets, licences, pipeline and cost base — that is the first diligence task.</p>
+    </div>
+  </div>
+</section>
+
+<section id="structure" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">Legal &amp; operating structure</p>
+    <h2>One holding company, three clusters, spin out when earned</h2>
+    <p class="lede">VANTEX Holdings Ltd owns the brand and allocates capital. Start with three cluster companies to limit compliance cost; spin a unit into its own subsidiary when it is regulated, capex-heavy, JV-funded or saleable. (Assumption — verify with counsel.)</p>
+    <div class="grid g3">
+      <div class="card"><h3>A · Build &amp; Move</h3><ul class="tight"><li>Interior</li><li>Energy &amp; Sustainability</li><li>Trading &amp; Logistics</li><li>Automotive &amp; EV services</li></ul></div>
+      <div class="card"><h3>B · People &amp; Trust</h3><ul class="tight"><li>Healthcare services</li><li>Education &amp; Skill Development</li><li>Corporate Networking &amp; Events</li></ul></div>
+      <div class="card"><h3>C · Sell &amp; Export</h3><ul class="tight"><li>BD, Sales &amp; Marketing Consultancy</li><li>Leather B2B</li></ul></div>
+    </div>
+    <div class="note"><strong>Shared services, charged at arm's length:</strong> finance, HR, legal/compliance, procurement, CRM/data, brand. No cross-guarantees between units without board approval; each unit keeps its own P&amp;L, bank discipline and working-capital limit. Bangladesh secondary guides cite unlisted corporate tax 27.5% (25% if transactions banked), VAT 15%, RJSC incorporation under Companies Act 1994 — <strong>verify current Finance Act and sector licences (DGHS, BRTA, SREDA/net-metering, customs/freight, education) with counsel/NBR before trading.</strong> <span class="src"><a href="https://bprglobal.co/resources/compliance-guides/bangladesh-subsidiary-setup/">bprglobal.co</a> · <a href="https://trw.co/legal-tools/doing-business-in-bangladesh/">trw.co</a></span></div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <p class="kicker">Gated, not calendar-blind</p>
+    <h2>The five-year roadmap</h2>
+    <div class="road">
+      <div class="road-item"><div class="yr">Year 0–1</div><div><h3>Prove trust &amp; cash</h3><p>Launch Consultancy, Events/Membership, Education; Interior design + turnkey with partner workshops; CRM, brand, collections system. <strong>Gate:</strong> ≥30 paying corporate accounts, positive operating cash flow in at least 2 units, DSO &lt;45 days.</p></div></div>
+      <div class="road-item"><div class="yr">Year 1–2</div><div><h3>Attach projects</h3><p>Energy EPC/O&amp;M, Logistics agency/3PL partner, Healthcare corporate panels + diagnostics JV, Leather corporate/private-label. <strong>Gate:</strong> recurring/prepaid ≥30% of net revenue; no unit &gt;40% of group gross profit.</p></div></div>
+      <div class="road-item"><div class="yr">Year 2–3</div><div><h3>Productise &amp; replicate</h3><p>Owned annual expo/summit calendar, skills academy with employer cohorts, EV fleet/charging pilots with corporate hosts, interior AMC base, Chattogram desk. <strong>Gate:</strong> unit ROIC above cost of capital for 4 consecutive quarters before capex scale-up.</p></div></div>
+      <div class="road-item"><div class="yr">Year 3–4</div><div><h3>Selective assets &amp; JVs</h3><p>Clinic/diagnostics equity, warehouse lease (not buy), leather finishing/private-label capacity with confirmed orders, solar PPA portfolio with a finance partner. Acquire small recurring-revenue niches only at Constellation-style discipline: hurdle, autonomy, seller retention.</p></div></div>
+      <div class="road-item"><div class="yr">Year 4–5</div><div><h3>Scale or spin</h3><p>Each unit must be (a) cash-compounding, (b) a strategic feeder, or (c) sold/closed. Consider listing a mature subsidiary only if governance/audit can withstand it. Regional desks (assumption: Chattogram, Sylhet, Khulna; export markets for leather/skills) before foreign offices.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="governance" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">Organisation &amp; governance</p>
+    <h2>Lean HQ. Accountable unit CEOs. Treasury rules with teeth.</h2>
+    <div class="grid g2">
+      <div class="card"><h3>HQ sells nothing</h3><p>Group CEO/Chair, CFO, Head of Capital Allocation, General Counsel/Compliance, Head of People, Head of Brand/Data/CRM. HQ allocates capital, sets risk limits, audits.</p>
+      <ul class="tight"><li><strong>Unit CEOs</strong> own P&amp;L, cash, safety/quality; variable pay on <strong>collected gross profit + recurring revenue + cross-sell</strong>, not billings.</li>
+      <li><strong>Board:</strong> independent directors, audit &amp; risk committee, investment committee for capex/M&amp;A above threshold, related-party policy, whistleblowing, monthly unit scorecards, quarterly capital reallocation.</li></ul></div>
+      <div class="card"><h3>The operating system (Danaher lesson)</h3>
+      <ul class="tight">
+        <li>Weekly pipeline + collections review; job-costing on every project.</li>
+        <li>NPS/complaints, safety/quality checks, post-mortems.</li>
+        <li>Standard playbooks per unit, local autonomy within guardrails.</li>
+        <li><strong>Treasury (assumption):</strong> customer advances ring-fenced per project; FX hedged by pricing clauses and back-to-back procurement; debt only against contracted recurring cash flow; dividends to holding only after working-capital buffers.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="risks">
+  <div class="wrap">
+    <p class="kicker">Risks &amp; KPIs</p>
+    <h2>What can kill it — and the scorecard that catches it early</h2>
+    <div class="grid g2">
+      <div class="card"><h3>The risk list</h3>
+        <ul class="tight">
+          <li>Macro / FX / inflation and weak private investment; corporate and government payment delays.</li>
+          <li>Imported material, vehicle and battery price shocks.</li>
+          <li>Licensing change: healthcare, education, EV, net-metering, customs, leather CETP/LWG.</li>
+          <li><strong>Conglomerate contagion:</strong> one unit's quality/safety failure (fit-out, solar electrical, healthcare, vehicles) destroying group trust.</li>
+          <li>Key-person and sales-hero dependency; related-party opacity — the local conglomerate failure mode.</li>
+          <li>Dhaka-corporate concentration; climate/flood disruption; data/privacy in healthcare, education, events; performance-fee disputes.</li>
+        </ul>
+        <p><strong>Mitigation is structural:</strong> prepaid/milestone cash, separate subsidiaries and limits, insurance, audits, transparent fees, kill gates.</p>
+      </div>
+      <div class="card"><h3>Monthly scorecard</h3>
+        <ul class="tight">
+          <li><strong>Group:</strong> net revenue, gross profit, EBITDA, operating cash flow, cash conversion, recurring/prepaid %, cross-sell % of gross profit, DSO, net debt/EBITDA, ROIC by unit.</li>
+          <li><strong>Interior:</strong> gross margin/job, on-time handover, rework %. <strong>Auto/EV:</strong> fleet uptime, service attach, charger utilisation. <strong>Energy:</strong> MWp installed, O&amp;M renewal, generation vs P50.</li>
+          <li><strong>Leather:</strong> export order repeat, defect/return %, compliance audit pass. <strong>Healthcare:</strong> panel renewal, diagnostic turnaround, complaint rate.</li>
+          <li><strong>Events:</strong> prepaid %, rebooking %, sponsor renewal, qualified leads/account. <strong>Logistics:</strong> net take %, on-time-in-full, claim rate.</li>
+          <li><strong>Education:</strong> visa/admission success (honest denominator), refund/complaint rate, placement rate. <strong>Consultancy:</strong> retainer retention/NRR, collected incremental revenue, utilisation.</li>
+        </ul>
+        <p>NRR &gt;100% and LTV/CAC &gt;3 are standard B2B platform health benchmarks — adopt as targets, not claims. <span class="src"><a href="https://casescoach.com/en/guides/tech-digital-transformation-metrics-guide/">casescoach.com</a></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="unknowns" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">Honest limits</p>
+    <h2>Could not verify — open questions before capital moves</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Unknown about VANTEX itself</h3><p>Current legal status, licences, assets, pipeline, headcount, capital available and existing revenue were not in the research mission — so all scenario math here is illustrative only. First diligence task: establish that baseline, then rebuild the model with a chartered accountant.</p></div>
+      <div class="card"><h3>Conflicting / unverified market data</h3>
+        <ul class="tight">
+          <li>No single authoritative Bangladesh market size for interior, events, consultancy or skills — sources conflict or are agency-authored; ranges and flags are shown instead.</li>
+          <li>Tax/VAT/licence rates come from secondary guides, not primary NBR/RJSC/DGHS/BRTA/SREDA pages — verify before acting.</li>
+          <li>All sources were read as search-result text on 2027-01-01, none verified live.</li>
+          <li>No profit, return or timeline guarantee is offered anywhere in this model.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Sources — read 2027-01-01 (search-result text, none verified live)</h3>
+    <div class="sources">
+      <p><strong>Macro:</strong> <a href="https://www.thedailystar.net/opinion/views/macro-mirror/news/we-must-turn-economic-stabilisation-recovery-2027-4374056">thedailystar.net/opinion</a> · <a href="https://bdnews24.com/economy/slhd1gjjy9">bdnews24.com</a> · <a href="https://en.prothomalo.com/business/local/gtiqn8o3y4">en.prothomalo.com</a> · <a href="https://www.thedailystar.net/business/economy/news/domestic-weaknesses-slow-recovery-despite-external-gains-experts-4354396">thedailystar.net/business</a></p>
+      <p><strong>Benchmarks:</strong> <a href="https://corpdigest.com/blog/berkshire-hathaway-business-model">corpdigest.com</a> · <a href="https://www.tata.com/content/dam/tata/pdf/fy26/Tata-Sons-Annual-Report-FY26v1.pdf">tata.com</a> · <a href="https://www.tradingview.com/news/gurufocus:5ce77271d094b:0-constellation-s-vertical-roll-up-still-worth-the-price/">tradingview.com</a> · <a href="https://synthosresearch.com/DHR">synthosresearch.com</a> · <a href="https://www.fitchratings.com/research/corporate-finance/fitch-affirms-informa-at-bbb-outlook-stable-04-07-2025">fitchratings.com</a> · <a href="https://www.tbsnews.net/supplement/aci-group-building-impact-across-bangladeshs-economy-1480856">tbsnews.net</a> · <a href="https://beximco.com/">beximco.com</a> · <a href="https://www.lucabarberis.com/operator-atlas/marketplace/gross-take-rate-trend/">lucabarberis.com</a> · <a href="https://www.abilenesbdc.org/post/profit-margins-by-industry-1">abilenesbdc.org</a> · <a href="https://getholdings.com/resources/blog/profit-margins-by-industry-benchmarks">getholdings.com</a> · <a href="https://casescoach.com/en/guides/tech-digital-transformation-metrics-guide/">casescoach.com</a></p>
+      <p><strong>Units:</strong> <a href="https://www.daily-sun.com/post/816433">daily-sun.com</a> · <a href="https://interiorvillabd.com/blog/best-interior-design-company-in-dhaka-how-to-choose-the-right-one">interiorvillabd.com</a> · <a href="https://bdhousedesign.com/office-interior-design/corporate-office/">bdhousedesign.com</a> · <a href="https://www.thedailystar.net/business/economy/news/car-sales-hit-13-year-low-amid-economic-strain-4115136">thedailystar.net (cars)</a> · <a href="https://www.thedailystar.net/news/tech-startup/news/evs-are-trending-bangladesh-will-it-sustain-4184956">thedailystar.net (EV)</a> · <a href="https://www.unb.com.bd/category/Business/evs-could-cut-running-costs-by-75-but-bangladesh-faces-structural-barriers-dcci/189246">unb.com.bd</a> · <a href="https://www.transitionzero.org/insights/bangladesh-rooftop-solar-humble-beginnings">transitionzero.org</a> · <a href="https://www.mordorlabs.com/industry-reports/bangladesh-solar-energy-market">mordorlabs.com</a> · <a href="https://lightcastlepartners.com/insights/2026/04/leather-footwear-next-export-frontier-bangladesh/">lightcastlepartners.com</a> · <a href="https://www.bfti.org.bd/blog-details/17">bfti.org.bd</a> · <a href="https://www.thedailystar.net/business/news/govt-courts-healthcare-fdi-market-heads-towards-23b-2030-3868676">thedailystar.net (health $23bn/2030)</a> · <a href="https://www.thedailystar.net/business/economy/news/healthcare-market-projected-reach-23b-2033-4057851">thedailystar.net (health $23bn/2033)</a> · <a href="https://axiobench.com/corporate-events-industry-statistics/">axiobench.com</a> · <a href="https://www.mordorintelligence.com/industry-reports/bangladesh-freight-and-logistics-market">mordorintelligence.com</a> · <a href="https://www.researchandmarkets.com/reports/6298227/bangladesh-contract-logistics-market-size">researchandmarkets.com</a> · <a href="https://barlekhatoday.com/en/news/bn-20261209-20135">barlekhatoday.com</a> · <a href="https://today.thefinancialexpress.com.bd/print/whore-monitoring-the-consultancies-sending-students-abroad-1763222763">thefinancialexpress.com.bd</a> · <a href="https://www.thedailystar.net/opinion/news/why-millions-training-funds-havent-solved-unemployment-bangladesh-4187486">thedailystar.net (skills)</a> · <a href="https://www.morshedpp.com/guides/choosing-a-marketing-agency-bangladesh">morshedpp.com</a> · <a href="https://digital.implevista.com/digital-marketing-agency-in-bangladesh/">digital.implevista.com</a></p>
+      <p><strong>Legal/tax (secondary, verify):</strong> <a href="https://bprglobal.co/resources/compliance-guides/bangladesh-subsidiary-setup/">bprglobal.co</a> · <a href="https://trw.co/legal-tools/doing-business-in-bangladesh/">trw.co</a></p>
+    </div>
+    <div class="credit"><span>VANTEX Holdings · House 04, Road 28 (Old) 15 (New), Dhanmondi, Dhaka 1209</span><span>© Setu</span></div>
+  </div>
+</footer>
+
+<script>
+var UNITS = [
+ {name:"Interior", wave:"Wave 2 · Project engine", rev:60,
+  market:"<strong>Conflicting sizes:</strong> Tk30,000 crore market, ~15% growth, Tk50,000 crore by 2030 claimed by industry insiders vs Tk5,000+ crore in a 2026 firm guide. Dhaka corporate fit-out runs Tk1,500–2,500/sq ft mid-range, Tk2,500–4,000+ premium.",
+  src:'<a href="https://www.daily-sun.com/post/816433">daily-sun.com</a> · <a href="https://interiorvillabd.com/blog/best-interior-design-company-in-dhaka-how-to-choose-the-right-one">interiorvillabd.com</a> · <a href="https://bdhousedesign.com/office-interior-design/corporate-office/">bdhousedesign.com</a>',
+  margin:"Turnkey gross margin target <b>20–30%</b> (design fee separate). Profit dies on rework, imported-material FX and late payment — BOQ transparency + milestone billing IS the margin.",
+  streams:["Design fee","Turnkey fit-out","Furniture / joinery","12-month AMC after handover","Space-planning audit"],
+  pricing:"Design Tk150–400/sq ft, charged separately (assumption). Turnkey at the cited Tk1,500–2,500 mid / Tk2,500–4,000+ premium benchmarks. 40/40/20 milestones; variation orders priced before work starts."},
+ {name:"Automotive & EV", wave:"Wave 3 · Recurring engine", rev:80,
+  market:"Auto market ~Tk20,000 crore but shrinking: private car registrations fell 16,695 (2022) → 9,387 (2025). Only 669 registered EVs by May 2026 excluding 3-wheelers, vs ~6 million electric 3-wheelers. EV running cost Tk2.8–3.8/km vs Tk11–14 for petrol/diesel (DCCI).",
+  src:'<a href="https://www.thedailystar.net/business/economy/news/car-sales-hit-13-year-low-amid-economic-strain-4115136">thedailystar.net</a> · <a href="https://www.thedailystar.net/news/tech-startup/news/evs-are-trending-bangladesh-will-it-sustain-4184956">thedailystar.net</a> · <a href="https://www.unb.com.bd/category/Business/evs-could-cut-running-costs-by-75-but-bangladesh-faces-structural-barriers-dcci/189246">unb.com.bd</a>',
+  margin:"Avoid inventory margin — thin and FX/interest exposed. Target service/fleet/charging gross <b>25–40%</b>; vehicle sales only as agency/indent against deposit.",
+  streams:["Fleet management","Maintenance / service plans","Charging (per kWh/session + site-host share)","EV/hybrid indent agency","Driver training","Battery health checks"],
+  pricing:"Monthly per-vehicle fee + service menu. Charging priced on energy + demand + margin with a grid-cost pass-through clause. Vehicles only against deposit/indent."},
+ {name:"Energy & Sustainability", wave:"Wave 2 · Project engine", rev:70,
+  market:"Rooftop solar ~370 MWp (Jan 2026 est.) against a 3,000 MWp public-building target. Renewable Energy Policy 2025: 20% by 2030, 30% by 2040. Solar capacity 1.40 GW (2025) → 2.79 GW (2031) est.; rooftop turnkey $1,000–1,200/kW.",
+  src:'<a href="https://www.transitionzero.org/insights/bangladesh-rooftop-solar-humble-beginnings">transitionzero.org</a> · <a href="https://www.mordorlabs.com/industry-reports/bangladesh-solar-energy-market">mordorlabs.com</a>',
+  margin:"EPC gross <b>15–25%</b>; O&M / energy-as-a-service recurring gross <b>30–50%</b> (assumption). Bankability = net-metering, roof rights, payment security.",
+  streams:["Energy audit","Rooftop solar EPC","5–10yr O&M contracts","Energy-as-a-service / PPA JV","ESG & carbon reporting","Storage / UPS integration"],
+  pricing:"Audit fixed fee, credited against EPC. EPC at the cited $/kW benchmark with FX clause. O&M per kWp/year. PPA only with a creditworthy offtaker and roof tenure ≥ payback."},
+ {name:"Leather", wave:"Wave 3 · Recurring engine", rev:50,
+  market:"Headline leather exports ~$1.14bn in FY2024-25; ~$1.67bn including non-leather footwear. Footwear growing ~24–29% while leather goods/finished leather decline. Bottleneck: LWG certification and the Savar CETP.",
+  src:'<a href="https://lightcastlepartners.com/insights/2026/04/leather-footwear-next-export-frontier-bangladesh/">lightcastlepartners.com</a> · <a href="https://www.bfti.org.bd/blog-details/17">bfti.org.bd</a>',
+  margin:"B2B private-label/corporate gross <b>25–40%</b>. Own-brand D2C earns higher gross but pays higher CAC and returns. Compliance is the moat, not cheap hides.",
+  streams:["Corporate gifting","Private-label footwear/bags for exporters & retailers","Export agency commission","D2C capsule (later)","Repair & care"],
+  pricing:"Cost-plus with a compliance premium. Agency at 3–8% (B2B take-rate benchmark). D2C only after B2B cash flow proves the product."},
+ {name:"Healthcare", wave:"Wave 3 · Recurring engine", rev:40,
+  market:"Market ~$14bn (Jan 2025) including hospitals, diagnostics, devices and pharma; $23bn by 2030 in one summit presentation, by 2033 in another — horizon conflict flagged. Out-of-pocket spending ~74%; ~$5–6bn/year goes to treatment abroad.",
+  src:'<a href="https://www.thedailystar.net/business/news/govt-courts-healthcare-fdi-market-heads-towards-23b-2030-3868676">thedailystar.net</a> · <a href="https://www.thedailystar.net/business/economy/news/healthcare-market-projected-reach-23b-2033-4057851">thedailystar.net</a>',
+  margin:"Asset-light (corporate wellness, diagnostics JV, care navigation) gross <b>30–50%</b> (assumption). Hospital operating margins globally are thin (2–5% in one compilation) — do not start with a hospital.",
+  streams:["Corporate wellness / screening panels","Diagnostics JV revenue share","Care navigation & second opinion (incl. treatment-abroad coordination)","Occupational health","Clinic (later, gated)"],
+  pricing:"Per-employee-per-year panel. Diagnostics revenue share. Navigation at a disclosed fixed fee — never a hidden hospital commission."},
+ {name:"Corporate Networking & Events", wave:"Wave 1 · Cash engine", rev:25,
+  market:"Use the narrow B2B definition: exhibitions $30bn+ globally, ~5% CAGR. Broad “corporate events $327–566bn” figures use incompatible definitions — do not budget on them. Event agencies forecast average margin 25.8% for 2024 in a cited survey.",
+  src:'<a href="https://www.fitchratings.com/research/corporate-finance/fitch-affirms-informa-at-bbb-outlook-stable-04-07-2025">fitchratings.com</a> · <a href="https://axiobench.com/corporate-events-industry-statistics/">axiobench.com</a>',
+  margin:"Owned summits/expos gross <b>40–60%</b> at maturity (prepaid booths/sponsors); client-event agency fee <b>15–25%</b> of budget. Membership is the recurring layer.",
+  streams:["Owned summits/expos — booth, sponsor, delegate","Annual corporate membership","Client events agency fee","Lead/data products (consented)"],
+  pricing:"Booth/sponsor prepaid; rebooking discount offered at the event itself. Agency 15–25% of budget. Membership in annual tiers."},
+ {name:"Trading & Logistics", wave:"Wave 2 · Project engine", rev:45,
+  market:"Freight & logistics $31.97bn (2025) → $38.13bn (2031), 2.98% CAGR (Mordor). Contract logistics $1.80bn (2025) → $4.03bn (2035). A $378bn estimate is an outlier scope and was rejected.",
+  src:'<a href="https://www.mordorintelligence.com/industry-reports/bangladesh-freight-and-logistics-market">mordorintelligence.com</a> · <a href="https://www.researchandmarkets.com/reports/6298227/bangladesh-contract-logistics-market-size">researchandmarkets.com</a>',
+  margin:"Agency/forwarding net take <b>3–8%</b> of GMV (B2B benchmark); 3PL/warehousing gross <b>15–25%</b> (assumption). Never confuse gross billings with revenue.",
+  streams:["Freight forwarding agency","Customs brokerage partner share","3PL / warehousing","Procurement agency for group + clients","Trade compliance"],
+  pricing:"Net take 3–8% of GMV as agency; 3PL per pallet/order/month. No speculative inventory; credit only insured/secured."},
+ {name:"Education & Skills", wave:"Wave 1 · Cash engine", rev:20,
+  market:"<strong>Series break:</strong> 52,799 Bangladeshi students abroad (2023, older UNESCO series) vs 92,312 in 2024 in the newer UIS release. 70,000–90,000 consultancies a year; typical fees Tk20,000–50,000; no mandatory licensing. Youth NEET ~30%, youth unemployment ~10%.",
+  src:'<a href="https://barlekhatoday.com/en/news/bn-20261209-20135">barlekhatoday.com</a> · <a href="https://today.thefinancialexpress.com.bd/print/whore-monitoring-the-consultancies-sending-students-abroad-1763222763">thefinancialexpress.com.bd</a> · <a href="https://www.thedailystar.net/opinion/news/why-millions-training-funds-havent-solved-unemployment-bangladesh-4187486">thedailystar.net</a>',
+  margin:"Consultancy: student fee + university commission, both disclosed; gross <b>40–60%</b> at scale (assumption). Skills: employer-paid cohorts beat student-paid hope; placement-linked pricing.",
+  streams:["Study-abroad counselling","Test prep / language","Employer skills cohorts","Placement services","University partnership commissions (disclosed)"],
+  pricing:"Student fee inside the cited Tk20–50k market band; a premium transparent package above it only with added value. Employer cohorts per-head with a placement milestone."},
+ {name:"BD, Sales & Marketing Consultancy", wave:"Wave 1 · Cash engine", rev:30,
+  market:"Dhaka mid-tier agencies charge Tk80,000–250,000/month; full-funnel Tk100,000–300,000+/month (agency-authored guides, directional).",
+  src:'<a href="https://www.morshedpp.com/guides/choosing-a-marketing-agency-bangladesh">morshedpp.com</a> · <a href="https://digital.implevista.com/digital-marketing-agency-in-bangladesh/">digital.implevista.com</a>',
+  margin:"Retainer gross <b>45–65%</b> if senior-led and productised. Performance kicker only on collected revenue, never on vanity leads.",
+  streams:["Growth diagnostic","Monthly retainer — sales system, marketing, CRM","Performance kicker on collected incremental revenue","Fractional CXO"],
+  pricing:"Diagnostic at a fixed fee. Retainer anchored to the cited Tk80k–300k+/month bands, enterprise above. Kicker capped and auditable."}
+];
+
+var tabs = document.getElementById('unitTabs');
+var panel = document.getElementById('unitPanel');
+UNITS.forEach(function(u,i){
+  var b=document.createElement('button');
+  b.type='button'; b.setAttribute('role','tab');
+  b.setAttribute('aria-selected', i===0?'true':'false');
+  b.textContent=(i+1)+'. '+u.name;
+  b.addEventListener('click',function(){ selectUnit(i); });
+  tabs.appendChild(b);
+});
+function selectUnit(i){
+  var u=UNITS[i];
+  Array.prototype.forEach.call(tabs.children,function(b,j){ b.setAttribute('aria-selected', j===i?'true':'false'); });
+  panel.innerHTML =
+    '<span class="tag">'+u.wave+'</span> <span class="tag assump">Year-5 net revenue ৳'+u.rev+' cr · assumption</span>'+
+    '<h3 style="margin-top:12px">VANTEX '+u.name+'</h3>'+
+    '<div class="unit-cols">'+
+      '<div><h4>Bangladesh market evidence</h4><p>'+u.market+'</p><p class="src" style="margin-top:10px">'+u.src+'</p>'+
+      '<div class="margin-chip">'+u.margin+'</div></div>'+
+      '<div><h4>Revenue streams</h4><ul class="tight" style="margin-top:0">'+
+        u.streams.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></div>'+
+      '<div><h4>Pricing logic</h4><p>'+u.pricing+'</p></div>'+
+    '</div>';
+}
+selectUnit(0);
+
+/* scenario bars */
+var bars=document.getElementById('bars');
+var maxRev=Math.max.apply(null,UNITS.map(function(u){return u.rev;}));
+UNITS.slice().sort(function(a,b){return b.rev-a.rev;}).forEach(function(u){
+  var row=document.createElement('div'); row.className='bar-row';
+  row.innerHTML='<span>'+u.name+'</span><div class="bar-track"><div class="bar-fill" style="width:'+
+    Math.round(u.rev/maxRev*100)+'%"></div></div><b>৳'+u.rev+' cr</b>';
+  bars.appendChild(row);
+});
+var total=document.createElement('div'); total.className='bar-row';
+total.innerHTML='<span><strong>Total net revenue</strong></span><div></div><b>৳420 cr</b>';
+bars.appendChild(total);
+
+/* calculator */
+var attain=document.getElementById('attain'), margin=document.getElementById('margin');
+function calc(){
+  var a=+attain.value, m=+margin.value;
+  var rev=420*a/100, ebitda=rev*m/100;
+  document.getElementById('attainOut').textContent=a+'%';
+  document.getElementById('marginOut').textContent=m+'%';
+  document.getElementById('revOut').textContent='৳'+Math.round(rev)+' cr';
+  document.getElementById('ebitdaOut').textContent='৳'+Math.round(ebitda)+' cr';
+}
+attain.addEventListener('input',calc);
+margin.addEventListener('input',calc);
+calc();
+</script>
+</body>
+</html>
