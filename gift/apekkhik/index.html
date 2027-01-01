@@ -17,14 +17,14 @@
 <!-- © Setu -->
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%}
+  html{height:100%}body{min-height:100%}
   body{
     background:#0b0b0d;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     display:flex;align-items:center;justify-content:center;
     -webkit-font-smoothing:antialiased;
   }
-  .card{
+  .card{flex:none;
     position:relative;
     width:min(100vw,80dvh);
     aspect-ratio:1080/1350;
@@ -68,7 +68,7 @@
   .footer .dot{margin:0 1.6cqw}
 
   body{flex-direction:column;justify-content:flex-start}
-  .letter{width:min(100vw,80dvh);max-width:720px;margin:0 auto;padding:48px 28px 64px;color:#e8e2d8;text-align:left;font-style:normal}
+  .letter{flex:none;width:min(100vw,80dvh);max-width:720px;margin:0 auto;padding:48px 28px 64px;color:#e8e2d8;text-align:left;font-style:normal}
   .letter em{font-style:normal}
   .letter p{font-size:17px;line-height:1.65;margin:0 0 18px;color:#cfc8bc}
   .letter h2{font-size:30px;font-weight:700;color:#f7f3ec;margin:8px 0 20px;letter-spacing:-.01em}
