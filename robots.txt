@@ -3,5 +3,12 @@ Allow: /
 Disallow: /admin/
 Disallow: /confirm/
 Disallow: /register/
+Disallow: /carmen/
 
 Sitemap: https://setubro.com/sitemap.xml
+
+
+
+
+
+
